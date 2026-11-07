@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Xem thông tin chi tiết sự kiện trên PlanMe.">
+    <title>Chi tiết sự kiện | PlanMe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page event-detail-page">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+
+            <a href="index.html" class="site-logo">
+                <img src="images/logo-planme.png"
+                     alt="PlanMe - Trang chủ">
+            </a>
+
+            <p class="dashboard-menu-label">MENU CHÍNH</p>
+
+            <nav aria-label="Điều hướng chính">
+                <ul>
+                    <li>
+                        <a href="dashboard.html">
+                            🏠 Tổng quan
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="lich-cua-toi.html"
+                           class="dashboard-active"
+                           aria-current="page">
+                            📅 Lịch của tôi
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cong-viec.html">
+    ✅ Công việc &amp; Deadline
+</a>
+                    </li>
+
+                    <li>
+                        <a href="tai-khoan.html">
+                            👤 Tài khoản
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="dashboard-sidebar-bottom">
+                <a href="index.html">← Về trang chủ</a>
+            </div>
+
+        </aside>
+
+        <!-- NOI DUNG BEN PHAI -->
+        <div class="dashboard-content">
+
+            <header class="dashboard-topbar">
+                <div>
+                    <strong>Chi tiết sự kiện</strong>
+                    <p>Lịch của tôi / Chi tiết sự kiện</p>
+                </div>
+
+                <a href="tai-khoan.html" class="dashboard-user">
+                    <span class="dashboard-avatar">U</span>
+                    <span>Tài khoản của tôi</span>
+                </a>
+            </header>
+
+            <main class="dashboard-main event-detail-main">
+
+                <!-- DIEU HUONG -->
+                <a href="lich-cua-toi.html"
+                   class="event-back-link">
+                    ← Quay lại lịch của tôi
+                </a>
+
+                <!-- THONG TIN SU KIEN -->
+                <article class="event-detail-card">
+
+                    <div class="event-detail-heading">
+                        <div>
+                            <span class="dashboard-eyebrow">
+                                THÔNG TIN SỰ KIỆN
+                            </span>
+
+                            <h1>Học lập trình Web</h1>
+
+                            <p>
+                                Thông tin chi tiết về sự kiện
+                                đã được lên lịch trong PlanMe.
+                            </p>
+                        </div>
+
+                        <span class="event-category-badge">
+                            📚 Học tập
+                        </span>
+                    </div>
+
+                    <div class="event-detail-divider"></div>
+
+                    <section class="event-info-section">
+                        <h2>Thông tin chung</h2>
+
+                        <div class="event-info-grid">
+
+                            <div class="event-info-item">
+                                <span class="event-info-icon">📅</span>
+                                <div>
+                                    <small>Ngày diễn ra</small>
+                                    <strong>
+                                        <time datetime="2026-10-14">
+                                            14/10/2026
+                                        </time>
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div class="event-info-item">
+                                <span class="event-info-icon">🕗</span>
+                                <div>
+                                    <small>Thời gian</small>
+                                    <strong>08:00 – 10:00</strong>
+                                </div>
+                            </div>
+
+                            <div class="event-info-item">
+                                <span class="event-info-icon">📍</span>
+                                <div>
+                                    <small>Địa điểm</small>
+                                    <strong>Phòng học A101</strong>
+                                </div>
+                            </div>
+
+                            <div class="event-info-item">
+                                <span class="event-info-icon">✅</span>
+                                <div>
+                                    <small>Trạng thái</small>
+                                    <strong>Đã lên lịch</strong>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- MO TA -->
+                    <section class="event-description">
+                        <h2>Mô tả sự kiện</h2>
+
+                        <p>
+                            Tham gia buổi học lập trình Web,
+                            thực hành HTML5 và xây dựng
+                            cấu trúc website PlanMe.
+                        </p>
+                    </section>
+
+                    <!-- CAC NUT THAO TAC -->
+                    <section class="event-actions">
+                        <h2>Quản lý sự kiện</h2>
+
+                        <p>
+                            Bạn có thể chỉnh sửa hoặc xóa
+                            sự kiện trong lịch cá nhân.
+                        </p>
+
+                        <div class="event-action-buttons">
+                            <button type="button" disabled>
+                                ✏️ Chỉnh sửa sự kiện
+                            </button>
+
+                            <button type="button"
+                                    class="event-delete-btn"
+                                    disabled>
+                                🗑️ Xóa sự kiện
+                            </button>
+
+                            <a href="lich-cua-toi.html"
+                               class="event-return-btn">
+                                ← Quay lại lịch
+                            </a>
+                        </div>
+
+                        <small>
+                            Chức năng chỉnh sửa và xóa sẽ
+                            được lập trình ở các phần tiếp theo.
+                        </small>
+                    </section>
+
+                </article>
+
+            </main>
+
+            <footer class="dashboard-footer">
+                &copy; 2026 PlanMe.
+                Website quản lý lịch cá nhân.
+            </footer>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

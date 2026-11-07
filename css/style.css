@@ -1,0 +1,4305 @@
+
+/* ========================================
+   PLANME - GIAO DIEN XANH NGOC PASTEL
+   ======================================== */
+
+/* 1. BANG MAU CHUNG */
+:root {
+    --primary: #65B9A8;
+    --primary-dark: #358E7C;
+    --primary-light: #D7F0EA;
+
+    --background: #EAF8F4;
+    --surface: #FFFFFF;
+
+    --text-main: #294D49;
+    --text-secondary: #64817B;
+
+    --border: #D4E9E3;
+    --danger: #D96C72;
+
+    --shadow: 0 4px 20px rgba(41, 77, 73, 0.06);
+}
+
+/* 2. CAI DAT CO BAN */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-main);
+    background-color: var(--background);
+}
+
+a {
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+    color: var(--text-main);
+}
+
+h1 {
+    font-size: 30px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 22px;
+    margin-top: 0;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+p {
+    margin-top: 0;
+}
+
+small {
+    color: var(--text-secondary);
+}
+
+/* 3. THANH DAU TRANG */
+body > header {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow);
+}
+
+body > header > p {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--primary-dark);
+    margin: 0;
+}
+
+/* 4. MENU DIEU HUONG */
+body > header nav ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body > header nav a {
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+body > header nav a:hover,
+body > header nav a[aria-current="page"] {
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+/* 5. NOI DUNG CHINH */
+main {
+    width: min(1100px, 92%);
+    margin: 35px auto;
+    min-height: 65vh;
+}
+
+main > section,
+main > article {
+    background-color: var(--surface);
+    padding: 28px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+/* 6. CAC THE NOI DUNG */
+section article {
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    background-color: #F4FBF8;
+    border: 1px solid var(--border);
+}
+
+section article:last-child {
+    margin-bottom: 0;
+}
+
+section ul {
+    padding-left: 22px;
+}
+
+section li {
+    margin-bottom: 10px;
+}
+
+/* 7. NUT BAM */
+button {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s,
+                transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button[type="reset"] {
+    background-color: #E5F1EE;
+    color: var(--text-main);
+}
+
+button[type="reset"]:hover {
+    background-color: #D4E9E3;
+}
+
+/* 8. BIEU MAU */
+form {
+    max-width: 650px;
+}
+
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+legend {
+    padding: 0 10px;
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background-color: #FFFFFF;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--primary-dark);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* 9. BANG DU LIEU */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+    margin: 18px 0;
+    border: 1px solid var(--border);
+}
+
+caption {
+    font-weight: bold;
+    color: var(--primary-dark);
+    padding: 12px;
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+thead {
+    background-color: var(--primary-light);
+}
+
+tbody tr:hover {
+    background-color: #F4FBF8;
+}
+
+/* 10. THONG TIN CHI TIET */
+dl {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 12px;
+}
+
+dt {
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+dd {
+    margin: 0;
+}
+
+/* 11. MENU CHON CHE DO LICH */
+main nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+}
+
+main nav a {
+    display: inline-block;
+    background-color: var(--primary-light);
+    padding: 9px 16px;
+    border-radius: 8px;
+}
+
+main nav a:hover {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+/* 12. CHAN TRANG */
+body > footer {
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 25px 6%;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+body > footer p {
+    margin: 5px 0;
+}
+
+/* 13. GIAO DIEN DIEN THOAI CHUNG */
+@media (max-width: 768px) {
+    body > header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    body > header nav ul {
+        gap: 12px;
+    }
+
+    main {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    main > section,
+    main > article {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    dl {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+}
+
+/* ========================================
+   PLANME - TRANG LICH CHINH
+   ======================================== */
+
+body.calendar-page {
+    display: flex;
+    min-height: 100vh;
+    background: var(--background);
+}
+
+/* Sidebar */
+.calendar-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    min-height: 100vh;
+    padding: 26px 18px;
+    background: #FFFFFF;
+    border-right: 1px solid var(--border);
+}
+
+.calendar-logo {
+    display: block;
+    margin-bottom: 28px;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+.calendar-logo:hover {
+    text-decoration: none;
+}
+
+.add-event-btn {
+    width: 100%;
+    margin-bottom: 28px;
+}
+
+/* Lich thang nho */
+.mini-calendar {
+    margin-bottom: 30px;
+}
+
+.mini-calendar h2,
+.sidebar-nav h2,
+.calendar-categories h2 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.mini-calendar table {
+    width: 100%;
+    margin: 0;
+    border: none;
+    table-layout: fixed;
+}
+
+.mini-calendar th,
+.mini-calendar td {
+    padding: 7px 0;
+    border: none;
+    font-size: 12px;
+    text-align: center;
+}
+
+.mini-calendar thead {
+    background: transparent;
+}
+
+.mini-calendar .selected-date {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Menu sidebar */
+.sidebar-nav {
+    margin-bottom: 30px;
+}
+
+.sidebar-nav ul,
+.calendar-categories ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li,
+.calendar-categories li {
+    margin-bottom: 8px;
+}
+
+.sidebar-nav a {
+    display: block;
+    padding: 11px 13px;
+    border-radius: 9px;
+    color: var(--text-main);
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a[aria-current="page"] {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+.calendar-categories li {
+    padding: 8px 12px;
+    background: #F4FBF8;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Noi dung ben phai */
+.calendar-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.calendar-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 30px;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+}
+
+.calendar-heading h1 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.calendar-heading p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.calendar-topbar nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.calendar-page .calendar-main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 24px;
+    min-height: auto;
+}
+
+.calendar-page .calendar-main > section {
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+/* Thanh dieu khien */
+.calendar-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.calendar-navigation,
+.calendar-view-switch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.calendar-navigation h2 {
+    font-size: 17px;
+    margin: 0 10px;
+}
+
+.calendar-navigation button,
+.calendar-view-switch button {
+    padding: 9px 13px;
+    background: #EAF8F4;
+    color: var(--text-main);
+}
+
+.calendar-view-switch button.active {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+/* Tim kiem */
+.calendar-search h2 {
+    font-size: 17px;
+}
+
+.calendar-search form {
+    max-width: none;
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.calendar-search label {
+    width: 100%;
+    margin-bottom: -5px;
+}
+
+.calendar-search input {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Bang lich tuan */
+.weekly-calendar h2 {
+    font-size: 18px;
+}
+
+.calendar-grid-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.weekly-calendar-table {
+    width: 100%;
+    min-width: 850px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.weekly-calendar-table caption {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.weekly-calendar-table th,
+.weekly-calendar-table td {
+    border: 1px solid #E0ECE8;
+    padding: 6px;
+    vertical-align: top;
+}
+
+.weekly-calendar-table thead th {
+    background: #EAF8F4;
+    text-align: center;
+    height: 55px;
+}
+
+.weekly-calendar-table th:first-child {
+    width: 75px;
+}
+
+.weekly-calendar-table tbody th {
+    font-size: 12px;
+    font-weight: normal;
+    color: var(--text-secondary);
+    background: #FAFDFC;
+    text-align: center;
+}
+
+.weekly-calendar-table tbody td {
+    height: 68px;
+    background: #FFFFFF;
+}
+
+/* Cac o su kien */
+.calendar-event {
+    display: block;
+    padding: 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-main);
+}
+
+.calendar-event:hover {
+    text-decoration: none;
+    filter: brightness(0.96);
+}
+
+.calendar-event small {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.event-study {
+    background: #D7F0EA;
+    border-left: 3px solid #65B9A8;
+}
+
+.event-work {
+    background: #E1EDFF;
+    border-left: 3px solid #8BB4EC;
+}
+
+.event-personal {
+    background: #F2E9FC;
+    border-left: 3px solid #C6A3E8;
+}
+
+.event-deadline {
+    background: #FFF0DA;
+    border-left: 3px solid #E8B66D;
+}
+
+.event-continued {
+    background: #F2FAF7 !important;
+}
+
+.event-form-section form {
+    max-width: 650px;
+}
+
+.calendar-footer {
+    padding: 18px 30px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Responsive trang lich */
+@media (max-width: 900px) {
+    body.calendar-page {
+        flex-direction: column;
+    }
+
+    .calendar-sidebar {
+        width: 100%;
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .mini-calendar {
+        max-width: 300px;
+    }
+
+    .calendar-page .calendar-main {
+        padding: 15px;
+    }
+
+    .calendar-topbar {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .calendar-navigation {
+        flex-wrap: wrap;
+    }
+
+    .calendar-navigation h2 {
+        font-size: 15px;
+    }
+
+    .calendar-search form {
+        display: block;
+    }
+
+    .calendar-search button {
+        margin-top: 10px;
+    }
+
+    .calendar-page .calendar-main > section {
+        padding: 14px;
+    }
+}
+
+/* ========================================
+   PLANME - LOGO GOC
+   ======================================== */
+
+.site-logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.site-logo img {
+    display: block;
+    width: 165px;
+    height: 55px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* ========================================
+   PLANME - TRANG CHU LANDING PAGE
+   ======================================== */
+
+/* Nut dung chung tren trang chu */
+.home-button {
+    display: inline-block;
+    padding: 12px 22px;
+    background-color: var(--primary-dark);
+    color: #FFFFFF;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: background-color 0.2s,
+                transform 0.2s;
+}
+
+.home-button:hover {
+    background-color: #267665;
+    color: #FFFFFF;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+/* Nut dang ky tren menu */
+body > header nav .nav-register {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+body > header nav .nav-register:hover {
+    background: var(--primary-dark);
+    color: #FFFFFF;
+}
+
+/* Noi dung trang chu */
+.home-page main {
+    width: min(1250px, 92%);
+    margin: 32px auto;
+}
+
+/* HERO SECTION */
+.home-page .home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 45px;
+    padding: 65px 55px;
+    background: linear-gradient(
+        135deg,
+        #D6F1E8 0%,
+        #EAF8F4 100%
+    );
+    border: 1px solid #CBE8DF;
+    border-radius: 26px;
+}
+
+.hero-label,
+.section-label {
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.hero-text h1 {
+    font-size: clamp(34px, 4vw, 55px);
+    line-height: 1.15;
+    margin: 18px 0 22px;
+}
+
+.hero-text h1 span {
+    color: var(--primary-dark);
+}
+
+.hero-text > p {
+    max-width: 500px;
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 28px;
+}
+
+.hero-secondary {
+    font-weight: 600;
+}
+
+/* LICH MINH HOA */
+.hero-preview {
+    min-width: 0;
+    padding: 24px;
+    border-radius: 20px;
+    background: #FFFFFF;
+    box-shadow: 0 15px 40px rgba(41, 77, 73, 0.12);
+    transform: rotate(2deg);
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.preview-header strong {
+    font-size: 17px;
+}
+
+.preview-header p {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.preview-header > span {
+    font-size: 26px;
+}
+
+.preview-days,
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.preview-days {
+    margin-bottom: 8px;
+}
+
+.preview-days span {
+    text-align: center;
+    padding: 10px 4px;
+    background: #EAF8F4;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.preview-event,
+.preview-empty {
+    min-height: 95px;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.preview-event {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.preview-event small {
+    font-size: 11px;
+}
+
+.preview-empty {
+    background: #F7FBFA;
+    border: 1px dashed #DCECE6;
+}
+
+.preview-study {
+    background: #D7F0EA;
+}
+
+.preview-work {
+    background: #E1EDFF;
+}
+
+.preview-personal {
+    background: #FFF0DA;
+}
+
+.preview-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 20px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* CHUC NANG NOI BAT */
+.home-page .home-features {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 55px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+}
+
+.home-page .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.home-page .feature-card {
+    margin: 0;
+    padding: 25px 20px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s,
+                box-shadow 0.2s;
+}
+
+.home-page .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(41, 77, 73, 0.12);
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: #D7F0EA;
+    font-size: 25px;
+}
+
+.home-page .feature-card h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.home-page .feature-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+.home-page .feature-card a {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* LOI ICH */
+.home-page .home-highlight {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 35px;
+    align-items: center;
+    padding: 45px;
+}
+
+.home-highlight h2 {
+    font-size: 29px;
+    margin: 12px 0 18px;
+}
+
+.home-highlight p {
+    color: var(--text-secondary);
+}
+
+.highlight-list {
+    padding: 20px;
+    background: #F0FAF6;
+    border-radius: 14px;
+}
+
+.highlight-list p {
+    padding: 12px;
+    margin: 0;
+    color: var(--text-main);
+}
+
+/* KHU VUC BAT DAU */
+.home-page .home-cta {
+    text-align: center;
+    padding: 55px 25px;
+    background: #D7F0EA;
+}
+
+.home-cta h2 {
+    font-size: 29px;
+}
+
+.home-cta p {
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+}
+
+/* ========================================
+   RESPONSIVE - TRANG CHU
+   ======================================== */
+
+@media (max-width: 1100px) {
+    .home-page .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .home-page .home-hero {
+        gap: 25px;
+        padding: 40px 30px;
+    }
+
+    .hero-preview {
+        transform: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .home-page .home-hero,
+    .home-page .home-highlight {
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .home-hero {
+        padding: 30px 20px;
+    }
+
+    .home-page .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .home-highlight {
+        padding: 25px;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .home-cta h2 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 400px) {
+    .hero-preview {
+        padding: 14px;
+    }
+
+    .preview-event,
+    .preview-empty {
+        padding: 7px;
+        min-height: 85px;
+    }
+
+    .preview-days,
+    .preview-grid {
+        gap: 5px;
+    }
+
+    .hero-text h1 {
+        font-size: 31px;
+    }
+}
+
+/* ========================================
+   PLANME - DASHBOARD CA NHAN
+   ======================================== */
+
+.dashboard-page {
+    background: #EAF8F4;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.dashboard-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border-right: 1px solid var(--border);
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-sidebar .site-logo {
+    margin-bottom: 40px;
+}
+
+.dashboard-menu-label {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    padding-left: 12px;
+    margin-bottom: 15px;
+}
+
+.dashboard-sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.dashboard-sidebar nav li {
+    margin-bottom: 8px;
+}
+
+.dashboard-sidebar nav a {
+    display: block;
+    padding: 12px 15px;
+    border-radius: 10px;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.dashboard-sidebar nav a:hover,
+.dashboard-sidebar nav .dashboard-active {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+.dashboard-sidebar-bottom {
+    margin-top: auto;
+    padding: 20px 12px 0;
+    font-size: 14px;
+}
+
+/* NOI DUNG BEN PHAI */
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* TOPBAR */
+.dashboard-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 35px;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+}
+
+.dashboard-topbar strong {
+    font-size: 18px;
+}
+
+.dashboard-topbar p {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.dashboard-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-main);
+    font-size: 14px;
+}
+
+.dashboard-user:hover {
+    text-decoration: none;
+}
+
+.dashboard-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+/* MAIN */
+.dashboard-page .dashboard-main {
+    width: 100%;
+    max-width: 1300px;
+    min-height: auto;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+/* LOI CHAO */
+.dashboard-page .dashboard-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding: 35px;
+    background: linear-gradient(
+        135deg,
+        #D5F0E7,
+        #F1FBF7
+    );
+    border-radius: 18px;
+}
+
+.dashboard-eyebrow {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: var(--primary-dark);
+}
+
+.dashboard-welcome h1 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.dashboard-welcome p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+/* THONG KE */
+.dashboard-page .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 0;
+    margin-bottom: 25px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.dashboard-stat-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 0;
+}
+
+.dashboard-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.stat-calendar {
+    background: #D7F0EA;
+}
+
+.stat-task {
+    background: #E1EDFF;
+}
+
+.stat-deadline {
+    background: #FFF0DA;
+}
+
+.dashboard-stat-card p {
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.dashboard-stat-card strong {
+    display: block;
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.dashboard-stat-card small {
+    font-size: 12px;
+}
+
+/* HAI COT */
+.dashboard-columns {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.dashboard-page .dashboard-panel {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin: 0;
+    box-shadow: var(--shadow);
+}
+
+.dashboard-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.dashboard-panel-header h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.dashboard-panel-header a {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* LICH TRINH */
+.dashboard-schedule {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dashboard-schedule-item {
+    display: grid;
+    grid-template-columns: 55px 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboard-schedule-item time {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.dashboard-schedule-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.dashboard-schedule-item strong {
+    font-size: 14px;
+}
+
+.dashboard-schedule-item small {
+    font-size: 12px;
+}
+
+.schedule-study {
+    background: #D7F0EA;
+    border-left: 4px solid #65B9A8;
+}
+
+.schedule-work {
+    background: #E1EDFF;
+    border-left: 4px solid #8BB4EC;
+}
+
+.schedule-personal {
+    background: #FFF0DA;
+    border-left: 4px solid #E8B66D;
+}
+
+/* CONG VIEC */
+.dashboard-task-list {
+    list-style: none;
+    padding: 0 !important;
+    margin: 0;
+}
+
+.dashboard-task-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    margin: 0;
+}
+
+.dashboard-task-list li:last-child {
+    border-bottom: none;
+}
+
+.dashboard-task-list input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--primary-dark);
+}
+
+.dashboard-task-list label {
+    margin: 0;
+    font-size: 14px;
+}
+
+.dashboard-task-list input:checked + label {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+/* DEADLINE */
+.dashboard-page .dashboard-deadlines {
+    margin-bottom: 20px;
+}
+
+.dashboard-deadline-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.dashboard-deadline-item {
+    padding: 20px;
+    margin: 0;
+    background: #F8FCFA;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.deadline-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #FFF0DA;
+    color: #9C691E;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.dashboard-deadline-item h3 {
+    font-size: 16px;
+    margin: 12px 0 6px;
+}
+
+.dashboard-deadline-item p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* FOOTER */
+.dashboard-demo-note {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.dashboard-footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .dashboard-sidebar {
+        width: 210px;
+    }
+
+    .dashboard-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 750px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+        padding: 18px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .dashboard-sidebar .site-logo {
+        margin-bottom: 15px;
+    }
+
+    .dashboard-sidebar nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .dashboard-sidebar nav li {
+        margin: 0;
+    }
+
+    .dashboard-sidebar-bottom {
+        margin-top: 10px;
+        padding: 10px 0 0;
+    }
+
+    .dashboard-topbar {
+        padding: 18px;
+    }
+
+    .dashboard-page .dashboard-main {
+        padding: 15px;
+    }
+
+    .dashboard-page .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-deadline-list {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-page .dashboard-welcome {
+        padding: 25px;
+    }
+}
+
+/* ========================================
+   PLANME - TRANG CHI TIET SU KIEN
+   ======================================== */
+
+/* Noi dung chinh */
+.event-detail-page .event-detail-main {
+    max-width: 1150px;
+    padding: 30px;
+}
+
+/* Lien ket quay lai */
+.event-back-link {
+    display: inline-block;
+    margin-bottom: 22px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.event-back-link:hover {
+    text-decoration: underline;
+}
+
+/* Khung chi tiet */
+.event-detail-page .event-detail-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px;
+    margin: 0;
+    box-shadow: var(--shadow);
+}
+
+/* Tieu de su kien */
+.event-detail-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.event-detail-heading h1 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.event-detail-heading p {
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.event-category-badge {
+    display: inline-block;
+    padding: 9px 15px;
+    background: #D7F0EA;
+    color: var(--primary-dark);
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.event-detail-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 30px 0;
+}
+
+/* Thong tin chung */
+.event-info-section h2,
+.event-description h2,
+.event-actions h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.event-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.event-info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #F4FBF8;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.event-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #D7F0EA;
+    font-size: 22px;
+}
+
+.event-info-item small {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.event-info-item strong {
+    display: block;
+    font-size: 15px;
+    color: var(--text-main);
+}
+
+/* Mo ta su kien */
+.event-description {
+    margin-top: 30px;
+    padding: 25px;
+    background: #F4FBF8;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.event-description h2 {
+    margin-bottom: 12px;
+}
+
+.event-description p {
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Quan ly su kien */
+.event-actions {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.event-actions > p {
+    color: var(--text-secondary);
+}
+
+.event-action-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+/* Nut xoa */
+.event-delete-btn {
+    background: var(--danger);
+}
+
+/* Nut quay lai */
+.event-return-btn {
+    display: inline-block;
+    padding: 11px 20px;
+    background: #EAF8F4;
+    color: var(--primary-dark);
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.event-return-btn:hover {
+    background: #D7F0EA;
+    text-decoration: none;
+}
+
+/* Ghi chu */
+.event-actions > small {
+    display: block;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 750px) {
+    .event-detail-page .event-detail-main {
+        padding: 15px;
+    }
+
+    .event-detail-page .event-detail-card {
+        padding: 22px;
+    }
+
+    .event-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .event-detail-heading h1 {
+        font-size: 26px;
+    }
+
+    .event-info-item {
+        padding: 15px;
+    }
+}
+
+/* ========================================
+   PLANME - TRANG QUAN LY CONG VIEC
+   ======================================== */
+
+/* Phan noi dung */
+.tasks-page .tasks-main {
+    max-width: 1350px;
+    padding: 30px;
+}
+
+/* Tieu de trang */
+.tasks-page .tasks-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 32px;
+    border-radius: 18px;
+    background: linear-gradient(
+        135deg,
+        #D7F0EA,
+        #F2FBF8
+    );
+}
+
+.tasks-heading h1 {
+    margin: 10px 0;
+    font-size: 30px;
+}
+
+.tasks-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+/* Thong ke cong viec */
+.tasks-page .tasks-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.tasks-page .tasks-stat-card {
+    margin: 0;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.tasks-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.tasks-icon-all {
+    background: #D7F0EA;
+}
+
+.tasks-icon-done {
+    background: #E1EDFF;
+}
+
+.tasks-icon-pending {
+    background: #FFF0DA;
+}
+
+.tasks-stat-card p {
+    margin-bottom: 5px;
+    color: var(--text-secondary);
+}
+
+.tasks-stat-card strong {
+    display: block;
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.tasks-stat-card small {
+    font-size: 12px;
+}
+
+/* Khung noi dung */
+.tasks-page .tasks-panel {
+    padding: 28px;
+    margin-bottom: 25px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.tasks-panel-heading {
+    margin-bottom: 24px;
+}
+
+.tasks-panel-heading h2 {
+    margin-bottom: 6px;
+    font-size: 20px;
+}
+
+.tasks-panel-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Tim kiem va loc */
+.tasks-filter-form {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 15px;
+    max-width: none;
+}
+
+.tasks-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.tasks-field input,
+.tasks-field select,
+.tasks-field textarea {
+    width: 100%;
+}
+
+.tasks-filter-form button {
+    min-height: 47px;
+}
+
+/* Danh sach cong viec */
+.tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tasks-page .task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 0;
+    padding: 20px;
+    background: #F8FCFA;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.task-item-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    flex: 1;
+    min-width: 220px;
+}
+
+.task-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    background: var(--primary-light);
+    font-size: 21px;
+}
+
+.task-item h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.task-item p {
+    margin: 0 0 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.task-item small {
+    font-size: 12px;
+}
+
+/* Trang thai cong viec */
+.task-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.task-status-pending {
+    background: #FFF0DA;
+    color: #9C691E;
+}
+
+.task-status-done {
+    background: #D7F0EA;
+    color: #358E7C;
+}
+
+/* Form them cong viec */
+.tasks-add-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: none;
+}
+
+.tasks-add-form .tasks-field:nth-child(3) {
+    grid-column: 1 / -1;
+}
+
+.tasks-form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tasks-add-form .tasks-form-actions {
+    grid-column: 1 / -1;
+}
+
+.tasks-delete-btn {
+    background: var(--danger);
+}
+
+.tasks-note {
+    margin: 20px 0 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .tasks-filter-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tasks-filter-form button {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .tasks-page .tasks-main {
+        padding: 15px;
+    }
+
+    .tasks-page .tasks-heading,
+    .tasks-page .tasks-panel {
+        padding: 20px;
+    }
+
+    .tasks-page .tasks-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .tasks-filter-form,
+    .tasks-add-form {
+        grid-template-columns: 1fr;
+    }
+
+    .tasks-add-form .tasks-field:nth-child(3),
+    .tasks-add-form .tasks-form-actions,
+    .tasks-filter-form button {
+        grid-column: auto;
+    }
+
+    .task-item-main {
+        min-width: 0;
+    }
+
+    .tasks-heading h1 {
+        font-size: 26px;
+    }
+}
+
+/* ========================================
+   PLANME - TRANG GIOI THIEU
+   ======================================== */
+
+/* Header */
+.about-page > header nav a[aria-current="page"] {
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+.about-page > header .nav-register {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.about-page > header .nav-register:hover {
+    background: var(--primary-dark);
+    color: #FFFFFF;
+}
+
+/* Main */
+.about-page .about-main {
+    width: min(1250px, 92%);
+    margin: 35px auto;
+}
+
+/* Nhan nho */
+.about-eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Hero */
+.about-page .about-hero {
+    padding: 85px 45px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #D7F0EA,
+        #EFFAF6
+    );
+    border: 1px solid var(--border);
+    border-radius: 24px;
+}
+
+.about-hero h1 {
+    max-width: 780px;
+    margin: 0 auto 20px;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.2;
+}
+
+.about-hero h1 span {
+    color: var(--primary-dark);
+}
+
+.about-hero p {
+    max-width: 680px;
+    margin: 0 auto 28px;
+    color: var(--text-secondary);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Gioi thieu */
+.about-page .about-intro {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 45px;
+    padding: 45px;
+}
+
+.about-intro h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.about-intro p {
+    color: var(--text-secondary);
+    line-height: 1.9;
+}
+
+.about-highlight {
+    padding: 35px;
+    border-radius: 18px;
+    background: #EAF8F4;
+    border: 1px solid var(--border);
+}
+
+.about-highlight-icon {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.about-highlight h3 {
+    font-size: 23px;
+}
+
+.about-highlight-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.about-highlight-tags span {
+    padding: 8px 12px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Tieu de cac khu vuc */
+.about-section-heading {
+    margin-bottom: 28px;
+}
+
+.about-section-heading h2 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.about-section-heading p {
+    color: var(--text-secondary);
+}
+
+/* Muc tieu */
+.about-page .about-goals,
+.about-page .about-features,
+.about-page .about-audience,
+.about-page .about-project {
+    padding: 42px;
+}
+
+.about-goals-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.about-page .about-goal-card {
+    padding: 22px;
+    margin: 0;
+    background: #F4FBF8;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.about-goal-card > span {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.about-goal-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.about-goal-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Danh sach chuc nang */
+.about-feature-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.about-page .about-feature-list article {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #F4FBF8;
+}
+
+.about-feature-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+.about-feature-list h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.about-feature-list p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Doi tuong su dung */
+.about-audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.about-page .about-audience-grid article {
+    padding: 28px;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #F4FBF8;
+}
+
+.about-audience-grid article > span {
+    font-size: 30px;
+}
+
+.about-audience-grid h3 {
+    margin: 15px 0 10px;
+}
+
+.about-audience-grid p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Thong tin du an */
+.about-project dl {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0;
+    margin: 0;
+}
+
+.about-project dt,
+.about-project dd {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.about-project dt {
+    color: var(--text-main);
+}
+
+.about-project dd {
+    color: var(--text-secondary);
+}
+
+/* CTA */
+.about-page .about-cta {
+    padding: 65px 30px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #D7F0EA,
+        #EFFAF6
+    );
+    border-radius: 20px;
+}
+
+.about-cta h2 {
+    max-width: 650px;
+    margin: 0 auto 15px;
+    font-size: 34px;
+}
+
+.about-cta p {
+    color: var(--text-secondary);
+}
+
+.about-cta .home-actions {
+    justify-content: center;
+}
+
+.about-secondary-link {
+    font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .about-goals-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .about-page .about-main {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .about-page .about-hero {
+        padding: 50px 22px;
+    }
+
+    .about-page .about-intro {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 25px;
+    }
+
+    .about-page .about-goals,
+    .about-page .about-features,
+    .about-page .about-audience,
+    .about-page .about-project {
+        padding: 24px;
+    }
+
+    .about-feature-list,
+    .about-audience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-project dl {
+        grid-template-columns: 1fr;
+    }
+
+    .about-project dt {
+        padding-bottom: 3px;
+        border-bottom: none;
+    }
+
+    .about-project dd {
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 500px) {
+    .about-goals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-hero h1 {
+        font-size: 32px;
+    }
+
+    .about-section-heading h2 {
+        font-size: 24px;
+    }
+
+    .about-cta h2 {
+        font-size: 27px;
+    }
+}
+
+
+/* ========================================
+   PLANME - TRANG DANG NHAP
+   ======================================== */
+
+/* Thanh dieu huong */
+.login-page > header nav a[aria-current="page"] {
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+.login-page > header .nav-register {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.login-page > header .nav-register:hover {
+    background: var(--primary-dark);
+    color: #FFFFFF;
+}
+
+/* Bo cuc chinh */
+.login-page .login-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: stretch;
+
+    width: min(1150px, 92%);
+    min-height: auto;
+    margin: 55px auto;
+}
+
+/* Khung dang nhap */
+.login-page .login-container {
+    padding: 45px;
+    margin: 0;
+    border-radius: 22px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+/* Tieu de */
+.login-heading {
+    margin-bottom: 30px;
+}
+
+.login-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: var(--primary-dark);
+}
+
+.login-heading h1 {
+    margin: 0 0 15px;
+    font-size: 32px;
+}
+
+.login-heading p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Form */
+.login-form {
+    max-width: none;
+}
+
+.login-field {
+    margin-bottom: 22px;
+}
+
+.login-field label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.login-field input {
+    width: 100%;
+    min-height: 48px;
+}
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.login-remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.login-remember input {
+    width: auto;
+    margin: 0;
+}
+
+/* Nut dang nhap */
+.login-submit {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 10px;
+    background: var(--primary-dark);
+    font-size: 16px;
+}
+
+.login-submit:hover {
+    background: #287363;
+}
+
+/* Lien ket dang ky */
+.login-register {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.login-register p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.login-register a {
+    font-weight: bold;
+}
+
+/* Ghi chu */
+.login-note {
+    margin: 20px 0 0;
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Khung gioi thieu ben phai */
+.login-page .login-benefits {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 45px;
+    margin: 0;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+
+    background: linear-gradient(
+        135deg,
+        #D7F0EA,
+        #EFFAF6
+    );
+}
+
+.login-benefits h2 {
+    max-width: 420px;
+    margin: 0 0 20px;
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.login-benefits > p {
+    margin-bottom: 30px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+/* Loi ich */
+.login-benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.login-benefit-item > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 12px;
+    background: #FFFFFF;
+    font-size: 23px;
+}
+
+.login-benefit-item h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.login-benefit-item p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .login-page .login-main {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 30px auto;
+    }
+
+    .login-page .login-container,
+    .login-page .login-benefits {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 500px) {
+    .login-page .login-main {
+        width: 94%;
+        gap: 20px;
+    }
+
+    .login-page .login-container,
+    .login-page .login-benefits {
+        padding: 22px;
+    }
+
+    .login-heading h1 {
+        font-size: 27px;
+    }
+
+    .login-benefits h2 {
+        font-size: 27px;
+    }
+}
+
+/* ========================================
+   PLANME - TRANG DANG KY
+   ======================================== */
+
+/* Menu */
+.register-page > header nav a[aria-current="page"] {
+    font-weight: bold;
+}
+
+.register-page > header .nav-register {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.register-page > header .nav-register:hover {
+    background: var(--primary-dark);
+    color: #FFFFFF;
+}
+
+/* Bo cuc trang */
+.register-page .register-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 35px;
+
+    width: min(1150px, 92%);
+    min-height: auto;
+    margin: 55px auto;
+}
+
+/* Khung dang ky */
+.register-page .register-container {
+    padding: 42px;
+    margin: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+/* Tieu de */
+.register-heading {
+    margin-bottom: 28px;
+}
+
+.register-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.register-heading h1 {
+    margin: 0 0 14px;
+    font-size: 30px;
+}
+
+.register-heading p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Form */
+.register-form {
+    max-width: none;
+}
+
+.register-field {
+    margin-bottom: 20px;
+}
+
+.register-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.register-field input {
+    width: 100%;
+    min-height: 48px;
+}
+
+/* Nut bam */
+.register-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.register-submit {
+    flex: 1;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: var(--primary-dark);
+    font-size: 15px;
+}
+
+.register-submit:hover {
+    background: #287363;
+}
+
+.register-reset {
+    padding: 14px 18px;
+    border-radius: 10px;
+}
+
+/* Lien ket dang nhap */
+.register-login {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.register-login p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.register-login a {
+    font-weight: bold;
+}
+
+/* Ghi chu */
+.register-note {
+    margin: 20px 0 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Khung ben phai */
+.register-page .register-benefits {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 45px;
+    margin: 0;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+
+    background: linear-gradient(
+        135deg,
+        #D7F0EA,
+        #EFFAF6
+    );
+}
+
+.register-benefits h2 {
+    margin: 0 0 20px;
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.register-benefits > p {
+    margin-bottom: 30px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+/* Loi ich */
+.register-benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.register-benefit-item > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    font-size: 23px;
+}
+
+.register-benefit-item h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.register-benefit-item p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.register-benefit-quote {
+    margin-top: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--primary-dark);
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .register-page .register-main {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 30px auto;
+    }
+
+    .register-page .register-container,
+    .register-page .register-benefits {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 500px) {
+    .register-page .register-main {
+        width: 94%;
+        gap: 20px;
+    }
+
+    .register-page .register-container,
+    .register-page .register-benefits {
+        padding: 22px;
+    }
+
+    .register-heading h1 {
+        font-size: 26px;
+    }
+
+    .register-benefits h2 {
+        font-size: 27px;
+    }
+
+    .register-actions {
+        flex-wrap: wrap;
+    }
+
+    .register-submit {
+        flex-basis: 100%;
+    }
+}
+
+
+/* ========================================
+   PLANME - TRANG TAI KHOAN
+   ======================================== */
+
+/* Khu vuc noi dung */
+.account-page .account-main {
+    width: 100%;
+    max-width: none;
+    min-height: auto;
+    margin: 0;
+    padding: 32px;
+}
+
+/* Banner */
+.account-page .account-hero {
+    padding: 36px 40px;
+    margin-bottom: 24px;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    background: linear-gradient(
+        120deg,
+        #D7F0EA,
+        #EFFAF6
+    );
+}
+
+.account-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.account-hero h1 {
+    margin: 0 0 12px;
+    font-size: 34px;
+}
+
+.account-hero p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+/* The chung */
+.account-page .account-profile-card,
+.account-page .account-edit-card,
+.account-page .account-action-card,
+.account-page .account-logout-card {
+    padding: 30px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: var(--shadow);
+}
+
+/* Ho so */
+.account-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.account-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+
+    background: var(--primary-light);
+    color: var(--primary-dark);
+
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.account-profile-header h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+}
+
+.account-profile-header p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.account-status {
+    margin-left: auto;
+    padding: 8px 14px;
+    border-radius: 30px;
+
+    background: var(--primary-light);
+    color: var(--primary-dark);
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Thong tin ca nhan */
+.account-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.account-info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #F4FBF8;
+}
+
+.account-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+
+    background: var(--primary-light);
+    font-size: 22px;
+}
+
+.account-info-item small {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.account-info-item strong {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: 16px;
+}
+
+.account-demo-note {
+    margin: 20px 0 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Tieu de phan chinh sua */
+.account-section-heading {
+    margin-bottom: 25px;
+}
+
+.account-section-heading h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+}
+
+.account-section-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+/* Form */
+.account-form {
+    max-width: none;
+}
+
+.account-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.account-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.account-field input {
+    width: 100%;
+}
+
+.account-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.account-form-actions button {
+    padding: 12px 22px;
+}
+
+/* Hai the ben duoi */
+.account-bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.account-page .account-bottom-grid > section {
+    margin-bottom: 0;
+}
+
+.account-action-card h2,
+.account-logout-card h2 {
+    margin: 0 0 12px;
+    font-size: 23px;
+}
+
+.account-action-card p,
+.account-logout-card p {
+    color: var(--text-secondary);
+}
+
+/* Lien ket nhanh */
+.account-quick-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.account-quick-links a {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: var(--primary-light);
+    font-weight: bold;
+}
+
+.account-quick-links a:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+/* Dang xuat */
+.account-logout-btn {
+    display: block;
+    margin: 20px 0 12px;
+    background: var(--danger);
+}
+
+.account-logout-card small {
+    display: block;
+    font-size: 12px;
+}
+
+/* Avatar tren topbar */
+.account-top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-main);
+    font-size: 14px;
+}
+
+.account-top-link:hover {
+    text-decoration: none;
+    color: var(--primary-dark);
+}
+
+.account-top-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .account-page .account-main {
+        padding: 20px;
+    }
+
+    .account-info-grid,
+    .account-form-grid,
+    .account-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .account-page .account-main {
+        padding: 14px;
+    }
+
+    .account-page .account-hero,
+    .account-page .account-profile-card,
+    .account-page .account-edit-card,
+    .account-page .account-action-card,
+    .account-page .account-logout-card {
+        padding: 20px;
+    }
+
+    .account-profile-header {
+        flex-wrap: wrap;
+    }
+
+    .account-status {
+        margin-left: 0;
+    }
+
+    .account-hero h1 {
+        font-size: 27px;
+    }
+
+    .account-profile-header h2 {
+        font-size: 20px;
+    }
+}
+
+/* ========================================
+   PLANME - RESPONSIVE DASHBOARD
+   ======================================== */
+
+@media (max-width: 768px) {
+
+    /* Chuyển dashboard thành bố cục dọc */
+    .dashboard-page .dashboard-layout {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    /* Sidebar trở thành khu vực menu phía trên */
+    .dashboard-page .dashboard-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 16px;
+        border-right: none;
+        border-bottom: 1px solid #D4E9E3;
+        overflow: visible;
+    }
+
+    /* Giữ logo PlanMe */
+    .dashboard-page .dashboard-sidebar .site-logo img {
+        max-width: 150px;
+        height: auto;
+    }
+
+    /* Menu hiển thị gọn thành nhiều hàng */
+    .dashboard-page .dashboard-sidebar nav ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 0;
+        margin: 12px 0 0;
+        list-style: none;
+    }
+
+    .dashboard-page .dashboard-sidebar nav li {
+        min-width: 0;
+        margin: 0;
+    }
+
+    .dashboard-page .dashboard-sidebar nav a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 12px 8px;
+        border-radius: 10px;
+        font-size: 14px;
+        text-align: center;
+        white-space: normal;
+    }
+
+    /* Nội dung chiếm toàn bộ chiều rộng */
+    .dashboard-page .dashboard-content {
+        width: 100%;
+        min-width: 0;
+        margin-left: 0;
+    }
+
+    /* Topbar */
+    .dashboard-page .dashboard-topbar {
+        padding: 16px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    /* Các khung thông tin tài khoản */
+    .account-info-grid,
+    .account-form-grid,
+    .account-bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Ngăn nội dung tràn ngang */
+    .dashboard-page .dashboard-main,
+    .account-page .account-main {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .dashboard-page .dashboard-sidebar {
+        padding: 12px;
+    }
+
+    .dashboard-page .dashboard-sidebar nav a {
+        font-size: 13px;
+        padding: 10px 6px;
+    }
+
+    .account-page .account-main {
+        padding: 12px;
+    }
+
+    .account-page .account-hero,
+    .account-page .account-profile-card,
+    .account-page .account-edit-card,
+    .account-page .account-action-card,
+    .account-page .account-logout-card {
+        padding: 18px;
+    }
+
+    .account-profile-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .account-status {
+        margin-left: 0;
+    }
+
+    .account-hero h1 {
+        font-size: 25px;
+    }
+}
+
+
+/* ==========================================
+   PLANME - PHẦN 4.2: LỊCH ĐỘNG
+========================================== */
+
+.calendar-page .calendar-grid-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.calendar-page .weekly-calendar-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+.calendar-page .weekly-calendar-table td {
+    vertical-align: top;
+}
+
+.calendar-page .weekly-calendar-table .calendar-event {
+    display: block;
+    margin: 3px 0;
+}
+
+.calendar-page .planme-month-table {
+    table-layout: fixed;
+}
+
+.calendar-page .planme-month-table td {
+    height: 110px;
+    padding: 10px;
+    vertical-align: top;
+}
+
+.calendar-page .planme-month-table td strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.calendar-page .planme-month-table .calendar-event {
+    display: block;
+    padding: 6px;
+    margin: 5px 0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.calendar-page .planme-today {
+    background-color: var(--primary-light);
+}
+
+.calendar-page .calendar-view-switch button.active {
+    background-color: var(--primary);
+    color: white;
+}
+
+.calendar-page .mini-calendar td.selected-date {
+    background-color: var(--primary);
+    color: white;
+    border-radius: 6px;
+}
+
+/* Logo PlanMe trong trang Lịch của tôi */
+
+.calendar-page .calendar-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.calendar-page .calendar-logo-img {
+    display: block;
+    width: 155px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ==========================================
+   PLANME - BƯỚC 4.3: THÊM / SỬA / XÓA
+   ========================================== */
+
+/* Sự kiện có thể nhấn để chỉnh sửa */
+.calendar-page button.calendar-event {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+}
+
+.calendar-page button.calendar-event:hover {
+    filter: brightness(0.96);
+}
+
+.calendar-page button.calendar-event:focus-visible {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 2px;
+}
+
+/* Nút hủy chỉnh sửa */
+.calendar-page #cancel-edit-button:not([hidden]) {
+    display: inline-block;
+    background-color: #E7EEEB;
+    color: var(--text-main);
+}
+
+/* Nút xóa sự kiện */
+.calendar-page #delete-event-button:not([hidden]) {
+    display: inline-block;
+    background-color: var(--danger);
+    color: #FFFFFF;
+}
+
+/* Đảm bảo các nút ẩn thực sự không hiển thị */
+.calendar-page #cancel-edit-button[hidden],
+.calendar-page #delete-event-button[hidden] {
+    display: none !important;
+}
+
+/* Thông báo kết quả */
+.calendar-page #event-form-message:not(:empty) {
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    background-color: var(--primary-light);
+    color: var(--text-main);
+    border-radius: 8px;
+}
+
+/* ==========================================
+   PLANME - CHỌN NGÀY / GIỜ ĐỂ THÊM SỰ KIỆN
+   ========================================== */
+
+.calendar-page .calendar-day-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 6px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-main);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.calendar-page .calendar-day-button:hover {
+    background: var(--primary-light);
+}
+
+.calendar-page .calendar-day-add {
+    color: var(--primary-dark);
+    font-size: 18px;
+}
+
+.calendar-page .calendar-time-cell {
+    position: relative;
+}
+
+.calendar-page .calendar-slot-button {
+    display: block;
+    width: 100%;
+    min-height: 25px;
+    border: 1px dashed transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--primary-dark);
+    cursor: pointer;
+    opacity: 0.35;
+}
+
+.calendar-page .calendar-slot-button:hover,
+.calendar-page .calendar-slot-button:focus-visible {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    opacity: 1;
+}
+
+/* ==========================================
+   PLANME - LỊCH HIỂN THỊ THEO THỜI LƯỢNG
+   1 giờ = 86px
+   ========================================== */
+
+.calendar-page .planme-time-grid {
+    min-width: 760px;
+    --hour-height: 86px;
+}
+
+.calendar-page .planme-time-header {
+    display: grid;
+    grid-template-columns:
+        80px repeat(var(--calendar-days), minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+}
+
+.calendar-page .planme-time-corner,
+.calendar-page .planme-time-day-header {
+    padding: 12px 6px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.calendar-page .planme-time-body {
+    display: grid;
+    grid-template-columns:
+        80px repeat(var(--calendar-days), minmax(0, 1fr));
+}
+
+.calendar-page .planme-hour-labels {
+    border-left: 1px solid var(--border);
+}
+
+.calendar-page .planme-hour-label {
+    height: var(--hour-height);
+    padding: 8px 4px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    box-sizing: border-box;
+}
+
+.calendar-page .planme-day-column {
+    position: relative;
+    height: calc(24 * var(--hour-height));
+    border-right: 1px solid var(--border);
+}
+
+.calendar-page .planme-hour-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: var(--hour-height);
+    padding: 0;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: var(--primary-dark);
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.calendar-page .planme-hour-slot span {
+    opacity: 0.3;
+}
+
+.calendar-page .planme-hour-slot:hover {
+    background: var(--primary-light);
+}
+
+.calendar-page .planme-hour-slot:hover span {
+    opacity: 1;
+}
+
+/* Khối sự kiện kéo dài theo số phút */
+
+.calendar-page .calendar-event-timed {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 8px;
+    text-align: left;
+    overflow: hidden;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.calendar-page .calendar-event-timed .calendar-event-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.calendar-page .calendar-event-timed small {
+    font-size: 12px;
+}
+
+/* PLANME - Ô NHẬP GIỜ 24H */
+
+.calendar-page #event-start,
+.calendar-page #event-end {
+    font-family: inherit;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+.calendar-page #event-start:focus,
+.calendar-page #event-end:focus {
+    border-color: var(--primary);
+    outline: 2px solid var(--primary-light);
+    outline-offset: 1px;
+}
+
+/* ============================================
+   PLANME - CSS BỔ SUNG PHẦN 4.2 VÀ 4.3
+   LỊCH 24H + THÊM / SỬA / XÓA SỰ KIỆN
+   ============================================ */
+
+/* 1. LOGO PLANME */
+
+.calendar-page .calendar-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.calendar-page .calendar-logo-img {
+    display: block;
+    width: 155px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* ============================================
+   2. BỘ CHỌN GIỜ 24H
+   ============================================ */
+
+.calendar-page .planme-time-field {
+    margin: 18px 0;
+}
+
+.calendar-page .planme-time-field > label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main, #294D49);
+}
+
+.calendar-page .planme-time-picker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 6px;
+}
+
+.calendar-page .planme-time-picker select {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 50px;
+    padding: 0 14px;
+
+    border: 1px solid var(--border, #D4E9E3);
+    border-radius: 10px;
+
+    background-color: #FFFFFF;
+    color: var(--text-main, #294D49);
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.calendar-page .planme-time-picker select:hover {
+    border-color: var(--primary, #65B9A8);
+}
+
+.calendar-page .planme-time-picker select:focus {
+    border-color: var(--primary-dark, #358E7C);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(101, 185, 168, 0.18);
+}
+
+.calendar-page .time-separator {
+    flex: 0 0 auto;
+    color: var(--primary-dark, #358E7C);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.calendar-page .planme-time-field small {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-secondary, #64817B);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ============================================
+   3. KHU VỰC LỊCH
+   ============================================ */
+
+.calendar-page .calendar-grid-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.calendar-page .planme-time-grid {
+    --planme-hour-height: 86px;
+    --planme-time-width: 80px;
+
+    width: 100%;
+    min-width: 780px;
+
+    border: 1px solid var(--border, #D4E9E3);
+    border-radius: 12px;
+    overflow: hidden;
+
+    background: #FFFFFF;
+}
+
+
+/* ============================================
+   4. HÀNG TIÊU ĐỀ NGÀY
+   ============================================ */
+
+.calendar-page .planme-time-header {
+    display: grid;
+
+    grid-template-columns:
+        var(--planme-time-width)
+        repeat(var(--calendar-days), minmax(0, 1fr));
+
+    background: var(--primary-light, #D7F0EA);
+
+    border-bottom: 1px solid var(--border, #D4E9E3);
+}
+
+.calendar-page .planme-time-corner,
+.calendar-page .planme-time-day-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 55px;
+    padding: 10px 5px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main, #294D49);
+    text-align: center;
+}
+
+.calendar-page .planme-time-corner {
+    border-right: 1px solid var(--border, #D4E9E3);
+}
+
+.calendar-page .planme-time-day-header {
+    border-right: 1px solid var(--border, #D4E9E3);
+}
+
+.calendar-page .planme-time-day-header:last-child {
+    border-right: none;
+}
+
+
+/* ============================================
+   5. PHẦN THÂN LỊCH 24 GIỜ
+   ============================================ */
+
+.calendar-page .planme-time-body {
+    display: grid;
+
+    grid-template-columns:
+        var(--planme-time-width)
+        repeat(var(--calendar-days), minmax(0, 1fr));
+
+    align-items: start;
+}
+
+.calendar-page .planme-hour-labels {
+    border-right: 1px solid var(--border, #D4E9E3);
+}
+
+.calendar-page .planme-hour-label {
+    box-sizing: border-box;
+
+    height: var(--planme-hour-height);
+    padding: 12px 6px;
+
+    border-bottom: 1px solid var(--border, #D4E9E3);
+
+    color: var(--text-secondary, #64817B);
+    font-size: 13px;
+    text-align: center;
+}
+
+.calendar-page .planme-day-column {
+    position: relative;
+
+    min-width: 0;
+    height: calc(24 * var(--planme-hour-height));
+
+    border-right: 1px solid var(--border, #D4E9E3);
+
+    background: #FFFFFF;
+}
+
+.calendar-page .planme-day-column:last-child {
+    border-right: none;
+}
+
+
+/* ============================================
+   6. Ô GIỜ VÀ NÚT THÊM SỰ KIỆN
+   ============================================ */
+
+.calendar-page .planme-hour-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    width: 100%;
+    height: var(--planme-hour-height);
+    padding: 0;
+
+    border: none;
+    border-bottom: 1px solid var(--border, #D4E9E3);
+    border-radius: 0;
+
+    background: transparent;
+    color: var(--primary, #65B9A8);
+
+    font-family: inherit;
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+.calendar-page .planme-hour-slot:hover {
+    background: var(--primary-light, #D7F0EA);
+}
+
+.calendar-page .planme-hour-slot span {
+    font-size: 20px;
+    font-weight: 700;
+    opacity: 0.55;
+}
+
+.calendar-page .planme-hour-slot:hover span {
+    opacity: 1;
+}
+
+
+/* ============================================
+   7. KHỐI MÀU SỰ KIỆN THEO THỜI LƯỢNG
+   ============================================ */
+
+.calendar-page .calendar-event-timed {
+    position: absolute;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    box-sizing: border-box;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 8px 10px;
+    margin: 0;
+
+    border: none;
+    border-left: 4px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+
+    transition: filter 0.2s;
+}
+
+.calendar-page .calendar-event-timed:hover {
+    filter: brightness(0.95);
+    z-index: 3;
+}
+
+.calendar-page .calendar-event-timed .calendar-event-name {
+    display: block;
+    width: 100%;
+
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.calendar-page .calendar-event-timed small {
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+
+/* ============================================
+   8. MÀU SỰ KIỆN
+   ============================================ */
+
+/* Học tập - xanh ngọc */
+
+.calendar-page .calendar-event.event-study {
+    background: #D7F0EA;
+    color: #246E60;
+    border-left-color: #65B9A8;
+}
+
+/* Công việc - xanh dương pastel */
+
+.calendar-page .calendar-event.event-work {
+    background: #DDEBFA;
+    color: #345F91;
+    border-left-color: #78A8D8;
+}
+
+/* Cá nhân - tím pastel */
+
+.calendar-page .calendar-event.event-personal {
+    background: #EEE5F8;
+    color: #79569B;
+    border-left-color: #B49AD6;
+}
+
+/* Deadline - hồng pastel */
+
+.calendar-page .calendar-event.event-deadline {
+    background: #FBE2E4;
+    color: #A34B56;
+    border-left-color: #D96C72;
+}
+
+
+/* ============================================
+   9. LỊCH THÁNG
+   ============================================ */
+
+.calendar-page .planme-month-table {
+    width: 100%;
+    min-width: 780px;
+
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.calendar-page .planme-month-table th {
+    padding: 12px 8px;
+    text-align: center;
+}
+
+.calendar-page .planme-month-table td {
+    height: 115px;
+    padding: 8px;
+
+    vertical-align: top;
+    border: 1px solid var(--border, #D4E9E3);
+}
+
+.calendar-page .planme-month-table .calendar-event {
+    display: block;
+
+    box-sizing: border-box;
+
+    width: 100%;
+    margin: 5px 0;
+    padding: 6px 8px;
+
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    border-left-width: 4px;
+    border-left-style: solid;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 12px;
+    text-align: left;
+
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.calendar-page .planme-month-table .calendar-event small {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+}
+
+.calendar-page .planme-today {
+    background: #F0FAF7;
+}
+
+
+/* ============================================
+   10. NÚT CHỌN NGÀY TRONG LỊCH THÁNG
+   ============================================ */
+
+.calendar-page .calendar-day-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 4px 6px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+    color: var(--text-main, #294D49);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.calendar-page .calendar-day-button:hover {
+    background: var(--primary-light, #D7F0EA);
+}
+
+.calendar-page .calendar-day-add {
+    color: var(--primary, #65B9A8);
+    font-size: 18px;
+}
+
+
+/* ============================================
+   11. NÚT CHUYỂN NGÀY / TUẦN / THÁNG
+   ============================================ */
+
+.calendar-page .calendar-view-switch button.active {
+    background: var(--primary, #65B9A8);
+    color: #FFFFFF;
+}
+
+
+/* ============================================
+   12. LỊCH THÁNG NHỎ
+   ============================================ */
+
+.calendar-page .mini-calendar td.selected-date {
+    background: var(--primary, #65B9A8);
+    color: #FFFFFF;
+    border-radius: 6px;
+}
+
+
+/* ============================================
+   13. NÚT HỦY / XÓA SỰ KIỆN
+   ============================================ */
+
+.calendar-page #cancel-edit-button:not([hidden]) {
+    background: #E7EEEB;
+    color: var(--text-main, #294D49);
+}
+
+.calendar-page #delete-event-button:not([hidden]) {
+    background: var(--danger, #D96C72);
+    color: #FFFFFF;
+}
+
+.calendar-page #cancel-edit-button[hidden],
+.calendar-page #delete-event-button[hidden] {
+    display: none !important;
+}
+
+
+/* ============================================
+   14. THÔNG BÁO FORM
+   ============================================ */
+
+.calendar-page #event-form-message:not(:empty) {
+    margin: 12px 0;
+    padding: 12px 14px;
+
+    background: var(--primary-light, #D7F0EA);
+    color: var(--text-main, #294D49);
+
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+
+/* ============================================
+   15. HIỆU ỨNG KHI CHỌN SỰ KIỆN
+   ============================================ */
+
+.calendar-page .calendar-event:focus-visible,
+.calendar-page .planme-hour-slot:focus-visible,
+.calendar-page .calendar-day-button:focus-visible {
+    outline: 2px solid var(--primary-dark, #358E7C);
+    outline-offset: 2px;
+}
+
+/* Chọn ngày trên lịch tháng nhỏ */
+
+.calendar-page .mini-calendar-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 0 auto;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #294D49;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.calendar-page .mini-calendar-day:hover {
+    background: #D7F0EA;
+    color: #358E7C;
+}
+
+.calendar-page .mini-calendar-day.active {
+    background: #65B9A8;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.calendar-page .mini-calendar-day:focus-visible {
+    outline: 2px solid #358E7C;
+    outline-offset: 2px;
+}
+
+.calendar-page #mini-calendar-body td {
+    padding: 3px 0;
+    text-align: center;
+}
+
+.calendar-page #mini-calendar-body td.selected-date {
+    background: transparent;
+}

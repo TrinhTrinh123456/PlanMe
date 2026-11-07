@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Đăng nhập PlanMe để quản lý lịch cá nhân và công việc.">
+
+    <title>Đăng nhập | PlanMe</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-page">
+
+    <!-- THANH DAU TRANG -->
+    <header>
+        <a href="index.html" class="site-logo">
+            <img src="images/logo-planme.png"
+                 alt="PlanMe - Trang chủ">
+        </a>
+
+        <nav aria-label="Điều hướng chính">
+            <ul>
+                <li>
+                    <a href="index.html">Trang chủ</a>
+                </li>
+
+                <li>
+                    <a href="gioi-thieu.html">Giới thiệu</a>
+                </li>
+
+                <li>
+                    <a href="dang-nhap.html"
+                       aria-current="page">
+                        Đăng nhập
+                    </a>
+                </li>
+
+                <li>
+                    <a href="dang-ky.html"
+                       class="nav-register">
+                        Đăng ký
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- NOI DUNG DANG NHAP -->
+    <main class="login-main">
+
+        <section class="login-container">
+
+            <div class="login-heading">
+
+                <span class="login-eyebrow">
+                    CHÀO MỪNG TRỞ LẠI
+                </span>
+
+                <h1>Đăng nhập PlanMe</h1>
+
+                <p>
+                    Tiếp tục quản lý lịch trình,
+                    công việc và những kế hoạch
+                    quan trọng của bạn.
+                </p>
+
+            </div>
+
+            <!-- FORM DANG NHAP -->
+            <form action="#"
+                  method="post"
+                  class="login-form">
+
+                <div class="login-field">
+
+                    <label for="email">
+                        Địa chỉ email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@gmail.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <div class="login-field">
+
+                    <label for="mat-khau">
+                        Mật khẩu
+                    </label>
+
+                    <input
+                        type="password"
+                        id="mat-khau"
+                        name="mat-khau"
+                        placeholder="Nhập mật khẩu"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+                <div class="login-options">
+
+                    <label class="login-remember"
+                           for="ghi-nho">
+
+                        <input
+                            type="checkbox"
+                            id="ghi-nho"
+                            name="ghi-nho"
+                            value="1"
+                        >
+
+                        Ghi nhớ đăng nhập
+
+                    </label>
+
+                </div>
+
+                <button type="submit"
+                        class="login-submit">
+                    Đăng nhập →
+                </button>
+
+            </form>
+
+            <!-- CHUYEN SANG DANG KY -->
+            <div class="login-register">
+
+                <p>
+                    Chưa có tài khoản?
+                    <a href="dang-ky.html">
+                        Đăng ký ngay
+                    </a>
+                </p>
+
+            </div>
+
+            <p class="login-note">
+                Chức năng xác thực tài khoản sẽ
+                được lập trình bằng PHP và MySQL.
+            </p>
+
+        </section>
+
+        <!-- NOI DUNG GIOI THIEU -->
+        <section class="login-benefits">
+
+            <span class="login-eyebrow">
+                LÊN KẾ HOẠCH CÙNG PLANME
+            </span>
+
+            <h2>
+                Quản lý thời gian
+                theo cách của bạn.
+            </h2>
+
+            <p>
+                Sắp xếp lịch trình và theo dõi
+                những công việc quan trọng
+                trong cùng một không gian.
+            </p>
+
+            <div class="login-benefit-item">
+                <span>📅</span>
+                <div>
+                    <h3>Lịch trình rõ ràng</h3>
+                    <p>
+                        Theo dõi kế hoạch theo
+                        ngày, tuần và tháng.
+                    </p>
+                </div>
+            </div>
+
+            <div class="login-benefit-item">
+                <span>✅</span>
+                <div>
+                    <h3>Quản lý công việc</h3>
+                    <p>
+                        Nắm bắt tiến độ và
+                        deadline cần hoàn thành.
+                    </p>
+                </div>
+            </div>
+
+            <div class="login-benefit-item">
+                <span>🌿</span>
+                <div>
+                    <h3>Đơn giản và dễ sử dụng</h3>
+                    <p>
+                        Tập trung vào những
+                        điều quan trọng mỗi ngày.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- CHAN TRANG -->
+    <footer>
+        <p>
+            &copy; 2026 PlanMe.
+            Website quản lý lịch cá nhân.
+        </p>
+
+        <p>
+            <a href="index.html">Trang chủ</a> |
+            <a href="gioi-thieu.html">Giới thiệu</a>
+        </p>
+    </footer>
+
+</body>
+</html>

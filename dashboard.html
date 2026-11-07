@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tổng quan lịch, công việc và deadline cá nhân trên PlanMe.">
+    <title>Tổng quan cá nhân | PlanMe</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/dashboard.js" defer></script>
+
+    <style>
+        .dashboard-page .dashboard-empty {
+            margin: 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f4faf8;
+            color: #64817b;
+            font-size: 14px;
+        }
+
+        .dashboard-page .dashboard-task-overdue {
+            color: #ba5158;
+            font-size: 12px;
+        }
+
+        .dashboard-page .schedule-deadline {
+            background: #fde9eb;
+            border-left: 4px solid #d87880;
+        }
+
+        .dashboard-page .dashboard-task-list li label {
+            overflow-wrap: anywhere;
+            cursor: pointer;
+        }
+
+        .dashboard-page .dashboard-deadline-item h3 {
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+
+            <a href="index.html" class="site-logo">
+                <img src="images/logo-planme.png"
+                     alt="PlanMe - Trang chủ">
+            </a>
+
+            <p class="dashboard-menu-label">MENU CHÍNH</p>
+
+            <!-- MENU ĐỒNG BỘ -->
+            <nav aria-label="Điều hướng chính">
+                <ul>
+                    <li>
+                        <a href="dashboard.html"
+                           class="dashboard-active"
+                           aria-current="page">
+                            🏠 Tổng quan
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="lich-cua-toi.html">
+                            📅 Lịch của tôi
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cong-viec.html">
+                            ✅ Công việc &amp; Deadline
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="tai-khoan.html">
+                            👤 Tài khoản
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="dashboard-sidebar-bottom">
+                <a href="index.html">
+                    ← Về trang chủ
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- NỘI DUNG CHÍNH -->
+        <div class="dashboard-content">
+
+            <!-- TOPBAR -->
+            <header class="dashboard-topbar">
+
+                <div>
+                    <strong>PlanMe</strong>
+                    <p>Không gian quản lý thời gian của bạn</p>
+                </div>
+
+                <a href="tai-khoan.html" class="dashboard-user">
+                    <span class="dashboard-avatar">U</span>
+                    <span>Tài khoản của tôi</span>
+                </a>
+
+            </header>
+
+            <main class="dashboard-main">
+
+                <!-- LỜI CHÀO -->
+                <section class="dashboard-welcome">
+
+                    <div>
+                        <span class="dashboard-eyebrow">
+                            TỔNG QUAN CÁ NHÂN
+                        </span>
+
+                        <h1>Xin chào! 👋</h1>
+
+                        <p id="dashboard-today-label">
+                            Đang cập nhật lịch trình hôm nay...
+                        </p>
+                    </div>
+
+                    <a href="lich-cua-toi.html#event-form"
+                       class="home-button">
+                        + Thêm sự kiện
+                    </a>
+
+                </section>
+
+                <!-- THỐNG KÊ ĐỘNG -->
+                <section class="dashboard-stats"
+                         aria-label="Thống kê nhanh"
+                         aria-live="polite">
+
+                    <article class="dashboard-stat-card">
+
+                        <div class="dashboard-stat-icon stat-calendar">
+                            📅
+                        </div>
+
+                        <p>Sự kiện hôm nay</p>
+
+                        <strong id="dash-today-count">
+                            00
+                        </strong>
+
+                        <small>Lịch trình trong ngày</small>
+
+                    </article>
+
+                    <article class="dashboard-stat-card">
+
+                        <div class="dashboard-stat-icon stat-task">
+                            ✅
+                        </div>
+
+                        <p>Công việc cần làm</p>
+
+                        <strong id="dash-pending-count">
+                            00
+                        </strong>
+
+                        <small>Công việc chưa hoàn thành</small>
+
+                    </article>
+
+                    <article class="dashboard-stat-card">
+
+                        <div class="dashboard-stat-icon stat-deadline">
+                            ⏰
+                        </div>
+
+                        <p>Deadline sắp tới</p>
+
+                        <strong id="dash-upcoming-count">
+                            00
+                        </strong>
+
+                        <small>
+                            Chưa hoàn thành, hạn trong 7 ngày tới
+                        </small>
+
+                    </article>
+
+                </section>
+
+                <!-- LỊCH VÀ CÔNG VIỆC -->
+                <div class="dashboard-columns">
+
+                    <!-- LỊCH TRÌNH HÔM NAY -->
+                    <section class="dashboard-panel">
+
+                        <div class="dashboard-panel-header">
+
+                            <h2>Lịch trình hôm nay</h2>
+
+                            <a href="lich-cua-toi.html">
+                                Xem lịch →
+                            </a>
+
+                        </div>
+
+                        <div class="dashboard-schedule"
+                             id="dash-schedule">
+
+                            <p class="dashboard-empty">
+                                Đang tải sự kiện...
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                    <!-- CÔNG VIỆC CHƯA HOÀN THÀNH -->
+                    <section class="dashboard-panel">
+
+                        <div class="dashboard-panel-header">
+
+                            <h2>Việc cần làm</h2>
+
+                            <a href="cong-viec.html">
+                                Xem tất cả →
+                            </a>
+
+                        </div>
+
+                        <ul class="dashboard-task-list"
+                            id="dash-task-list">
+
+                            <li>Đang tải công việc...</li>
+
+                        </ul>
+
+                    </section>
+
+                </div>
+
+                <!-- DEADLINE SẮP TỚI -->
+                <section class="dashboard-panel dashboard-deadlines">
+
+                    <div class="dashboard-panel-header">
+
+                        <h2>Deadline sắp tới</h2>
+
+                        <a href="cong-viec.html">
+                            Xem công việc →
+                        </a>
+
+                    </div>
+
+                    <div class="dashboard-deadline-list"
+                         id="dash-deadline-list">
+
+                        <p class="dashboard-empty">
+                            Đang tải deadline...
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- GHI CHÚ -->
+                <p class="dashboard-demo-note">
+                    * Tổng quan lấy dữ liệu từ Lịch của tôi
+                    và Công việc &amp; Deadline bằng localStorage.
+                    Dữ liệu chỉ đồng bộ trong cùng trình duyệt
+                    và địa chỉ website.
+                </p>
+
+            </main>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                &copy; 2026 PlanMe.
+                Website quản lý lịch cá nhân.
+            </footer>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
