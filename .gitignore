@@ -1,0 +1,21 @@
+# File cấu hình bí mật
+.env
+.env.*
+
+# File kiểm thử
+test-db.php
+kiem-tra-login.php
+
+# File sao lưu và tạm
+*.bak
+*.log
+*.zip
+*.dump
+
+# Không đưa bản sao lưu dữ liệu MySQL lên GitHub
+*.sql
+!database/schema.sql
+
+# Thư mục sao lưu
+backup/
+backups/

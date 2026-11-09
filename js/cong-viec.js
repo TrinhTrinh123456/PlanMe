@@ -2,23 +2,21 @@
 "use strict";
 
 // ==========================================
-// PLANME - PHẦN 4.5
-// QUẢN LÝ CÔNG VIỆC VÀ DEADLINE
+// PLANME - CONG VIEC & DEADLINE
+// PHP + MYSQL + PDO API
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
-
     if (!document.querySelector(".tasks-page")) return;
 
     const $ = id => document.getElementById(id);
 
     // ==========================================
-    // 1. LẤY PHẦN TỬ HTML
+    // 1. LAY CAC PHAN TU HTML
     // ==========================================
 
     const form = $("tasks-add-form");
     const list = $("tasks-list");
-
     const filterForm = $("tasks-filter-form");
     const searchInput = $("tim-cong-viec");
     const statusFilter = $("loc-trang-thai");
@@ -30,7 +28,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const editingId = $("editing-task-id");
     const formTitle = $("task-form-title");
     const formDescription = $("task-form-description");
-
     const submitButton = $("task-submit-btn");
     const resetButton = $("task-reset-btn");
     const message = $("task-form-message");
@@ -39,159 +36,35 @@ document.addEventListener("DOMContentLoaded", function () {
     const doneCount = $("tasks-done");
     const pendingCount = $("tasks-pending");
 
-    const requiredElements = [
-        form, list, filterForm,
-        searchInput, statusFilter,
+    const required = [
+        form, list, filterForm, searchInput, statusFilter,
         nameInput, deadlineInput, descriptionInput,
         editingId, formTitle, formDescription,
         submitButton, resetButton, message,
         totalCount, doneCount, pendingCount
     ];
 
-    if (requiredElements.some(element => !element)) {
+    if (required.some(element => !element)) {
         console.error(
-            "PlanMe: Thiếu phần tử HTML của trang Công việc."
+            "PlanMe: Trang Công việc thiếu phần tử HTML."
         );
         return;
     }
 
     // ==========================================
-    // 2. DỮ LIỆU CÔNG VIỆC
+    // 2. DU LIEU VA KET NOI API
     // ==========================================
 
-    const STORAGE_KEY = "planme_tasks_v1";
+    const API_URL = "api/cong-viec.php";
 
-    // Giữ lại 5 công việc mẫu từ giao diện cũ.
-    // Chỉ sử dụng khi chưa có dữ liệu localStorage.
-
-    const sampleTasks = [
-        {
-            id: "sample-task-1",
-            name: "Hoàn thành báo cáo đồ án",
-            deadline: "2026-10-16",
-            description:
-                "Hoàn thiện nội dung báo cáo dự án website PlanMe.",
-            completed: false,
-            icon: "📝"
-        },
-        {
-            id: "sample-task-2",
-            name: "Ôn tập tiếng Nhật",
-            deadline: "2026-10-18",
-            description:
-                "Ôn tập từ vựng và ngữ pháp đã học trong tuần.",
-            completed: false,
-            icon: "📚"
-        },
-        {
-            id: "sample-task-3",
-            name: "Chuẩn bị bài thuyết trình",
-            deadline: "2026-10-20",
-            description:
-                "Chuẩn bị nội dung và tài liệu thuyết trình.",
-            completed: false,
-            icon: "🎤"
-        },
-        {
-            id: "sample-task-4",
-            name: "Làm bài tập HTML5",
-            deadline: "2026-10-14",
-            description: "",
-            completed: true,
-            icon: "💻"
-        },
-        {
-            id: "sample-task-5",
-            name: "Lập kế hoạch học tập",
-            deadline: "2026-10-12",
-            description: "",
-            completed: true,
-            icon: "📖"
-        }
-    ];
+    let tasks = [];
+    let csrfToken = "";
+    let ready = false;
+    let busy = false;
+    let loadError = "";
 
     // ==========================================
-    // 3. ĐỌC DỮ LIỆU LOCALSTORAGE
-    // ==========================================
-
-    function readTasks() {
-        try {
-            const stored = localStorage.getItem(STORAGE_KEY);
-
-            if (stored === null) {
-                return sampleTasks.map(
-                    task => ({ ...task })
-                );
-            }
-
-            const parsed = JSON.parse(stored);
-
-            if (!Array.isArray(parsed)) {
-                throw new Error(
-                    "Dữ liệu không phải danh sách."
-                );
-            }
-
-            return parsed.filter(task =>
-                task &&
-                typeof task.id === "string" &&
-                typeof task.name === "string" &&
-                typeof task.deadline === "string" &&
-                typeof task.completed === "boolean"
-            );
-
-        } catch (error) {
-            console.error(
-                "Không đọc được danh sách công việc:",
-                error
-            );
-
-            showMessage(
-                "Dữ liệu đã lưu không hợp lệ; đang hiển thị công việc mẫu.",
-                "error"
-            );
-
-            return sampleTasks.map(
-                task => ({ ...task })
-            );
-        }
-    }
-
-    let tasks = readTasks();
-
-    // ==========================================
-    // 4. LƯU DỮ LIỆU
-    // ==========================================
-
-    function persist(nextTasks) {
-        try {
-            localStorage.setItem(
-                STORAGE_KEY,
-                JSON.stringify(nextTasks)
-            );
-
-            tasks = nextTasks;
-
-            renderAll();
-            return true;
-
-        } catch (error) {
-            console.error(
-                "Không lưu được công việc:",
-                error
-            );
-
-            showMessage(
-                "Không thể lưu. Hãy kiểm tra dung lượng lưu trữ của trình duyệt.",
-                "error"
-            );
-
-            return false;
-        }
-    }
-
-    // ==========================================
-    // 5. CÁC HÀM HỖ TRỢ
+    // 3. HAM HO TRO
     // ==========================================
 
     function showMessage(text, type = "success") {
@@ -199,7 +72,7 @@ document.addEventListener("DOMContentLoaded", function () {
         message.dataset.type = type;
     }
 
-    function escapeHTML(text) {
+    function escapeHTML(value) {
         const replacements = {
             "&": "&amp;",
             "<": "&lt;",
@@ -208,14 +81,14 @@ document.addEventListener("DOMContentLoaded", function () {
             "'": "&#39;"
         };
 
-        return String(text ?? "").replace(
+        return String(value ?? "").replace(
             /[&<>"']/g,
-            character => replacements[character]
+            char => replacements[char]
         );
     }
 
-    function normalizeText(text) {
-        return String(text ?? "")
+    function normalizeText(value) {
+        return String(value ?? "")
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "")
             .replace(/đ/g, "d")
@@ -242,9 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function formatDate(value) {
-        if (!validDate(value)) {
-            return value;
-        }
+        if (!validDate(value)) return value;
 
         const [year, month, day] = value.split("-");
 
@@ -267,45 +138,183 @@ document.addEventListener("DOMContentLoaded", function () {
         return `${year}-${month}-${day}`;
     }
 
-    function makeId() {
-        if (
-            typeof crypto !== "undefined" &&
-            typeof crypto.randomUUID === "function"
-        ) {
-            return crypto.randomUUID();
-        }
+    function setBusy(value) {
+        busy = value;
 
-        return (
-            "task-" +
-            Date.now() +
-            "-" +
-            Math.random().toString(36).slice(2)
-        );
+        submitButton.disabled = busy || !ready;
+        resetButton.disabled = busy;
+
+        list.querySelectorAll(
+            "button[data-task-action]"
+        ).forEach(button => {
+            button.disabled = busy || !ready;
+        });
     }
 
     // ==========================================
-    // 6. THỐNG KÊ CÔNG VIỆC
+    // 4. GOI API PHP
+    // ==========================================
+
+    async function apiRequest(method, payload = null) {
+        const options = {
+            method: method,
+            credentials: "same-origin",
+            cache: "no-store",
+            headers: {
+                "Accept": "application/json"
+            }
+        };
+
+        if (payload !== null) {
+            options.headers["Content-Type"] =
+                "application/json";
+
+            options.body = JSON.stringify({
+                ...payload,
+                csrf_token: csrfToken
+            });
+        }
+
+        const response = await fetch(
+            API_URL,
+            options
+        );
+
+        let result;
+
+        try {
+            result = await response.json();
+        } catch (error) {
+            throw new Error(
+                "API không trả JSON. " +
+                "Kiểm tra PHP Server cổng 8000."
+            );
+        }
+
+        if (
+            !response.ok ||
+            result.ok !== true
+        ) {
+            throw new Error(
+                result.message ||
+                `Máy chủ báo lỗi ${response.status}.`
+            );
+        }
+
+        return result;
+    }
+
+    // ==========================================
+    // 5. CHUYEN DU LIEU API THANH DU LIEU JS
+    // ==========================================
+
+    function normalizeTask(item) {
+        return {
+            id: String(item.id),
+
+            name: String(
+                item.name || ""
+            ),
+
+            deadline: String(
+                item.dueDate || ""
+            ),
+
+            description: String(
+                item.description || ""
+            ),
+
+            completed:
+                item.completed === true ||
+                item.completed === 1 ||
+                item.completed === "1",
+
+            icon: "📝"
+        };
+    }
+
+    // ==========================================
+    // 6. TAI CONG VIEC TU MYSQL
+    // ==========================================
+
+    async function loadTasks() {
+        ready = false;
+        loadError = "";
+
+        renderAll();
+
+        showMessage(
+            "Đang tải công việc từ MySQL..."
+        );
+
+        try {
+            const result = await apiRequest("GET");
+
+            if (
+                !Array.isArray(result.tasks) ||
+                typeof result.csrf_token !== "string" ||
+                result.csrf_token === ""
+            ) {
+                throw new Error(
+                    "Dữ liệu API không hợp lệ."
+                );
+            }
+
+            csrfToken = result.csrf_token;
+
+            tasks = result.tasks.map(
+                normalizeTask
+            );
+
+            ready = true;
+
+            renderAll();
+            showMessage("");
+
+        } catch (error) {
+            console.error(
+                "PlanMe không tải được công việc:",
+                error
+            );
+
+            tasks = [];
+            ready = false;
+            loadError = error.message;
+
+            renderAll();
+
+            showMessage(
+                "Không thể tải công việc: " +
+                error.message,
+                "error"
+            );
+        }
+    }
+
+    // ==========================================
+    // 7. THONG KE CONG VIEC
     // ==========================================
 
     function updateStats() {
-        const completed = tasks.filter(
+        const done = tasks.filter(
             task => task.completed
         ).length;
 
-        const format = value =>
-            String(value).padStart(2, "0");
+        const twoDigits = number =>
+            String(number).padStart(2, "0");
 
-        totalCount.textContent = format(tasks.length);
+        totalCount.textContent =
+            twoDigits(tasks.length);
 
-        doneCount.textContent = format(completed);
+        doneCount.textContent =
+            twoDigits(done);
 
-        pendingCount.textContent = format(
-            tasks.length - completed
-        );
+        pendingCount.textContent =
+            twoDigits(tasks.length - done);
     }
 
     // ==========================================
-    // 7. TÌM KIẾM VÀ LỌC
+    // 8. TIM KIEM VA LOC
     // ==========================================
 
     function getFilteredTasks() {
@@ -341,20 +350,34 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ==========================================
-    // 8. HIỂN THỊ DANH SÁCH CÔNG VIỆC
+    // 9. HIEN THI CONG VIEC
     // ==========================================
 
     function renderTasks() {
-        const visibleTasks = getFilteredTasks();
+        if (!ready) {
+            const text = loadError
+                ? "Không tải được công việc: " + loadError
+                : "Đang tải công việc từ MySQL...";
 
-        if (visibleTasks.length === 0) {
-            const emptyText = tasks.length === 0
+            list.innerHTML = `
+                <p class="tasks-empty">
+                    ${escapeHTML(text)}
+                </p>
+            `;
+
+            return;
+        }
+
+        const visible = getFilteredTasks();
+
+        if (visible.length === 0) {
+            const text = tasks.length === 0
                 ? "Bạn chưa có công việc nào. Hãy thêm công việc mới ở phía dưới."
                 : "Không tìm thấy công việc phù hợp với bộ lọc.";
 
             list.innerHTML = `
                 <p class="tasks-empty">
-                    ${emptyText}
+                    ${text}
                 </p>
             `;
 
@@ -363,8 +386,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const today = todayString();
 
-        list.innerHTML = visibleTasks.map(task => {
-
+        list.innerHTML = visible.map(task => {
             const overdue =
                 !task.completed &&
                 task.deadline < today;
@@ -381,14 +403,19 @@ document.addEventListener("DOMContentLoaded", function () {
                 ? "↩ Chưa hoàn thành"
                 : "✓ Hoàn thành";
 
+            const disabled = busy
+                ? "disabled"
+                : "";
+
             return `
                 <article class="task-item
                     ${task.completed ? "task-completed" : ""}">
 
                     <div class="task-item-main">
 
-                        <span class="task-item-icon"
-                              aria-hidden="true">
+                        <span
+                            class="task-item-icon"
+                            aria-hidden="true">
                             ${escapeHTML(task.icon || "📝")}
                         </span>
 
@@ -404,15 +431,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
                             <small>
                                 📅 Deadline:
+
                                 <time datetime="${escapeHTML(task.deadline)}">
                                     ${formatDate(task.deadline)}
                                 </time>
                             </small>
 
                             ${overdue
-                                ? `<div class="task-overdue">
-                                       <small>⚠ Đã quá hạn</small>
-                                   </div>`
+                                ? `
+                                    <div class="task-overdue">
+                                        <small>
+                                            ⚠ Đã quá hạn
+                                        </small>
+                                    </div>
+                                  `
                                 : ""
                             }
                         </div>
@@ -431,7 +463,8 @@ document.addEventListener("DOMContentLoaded", function () {
                                 type="button"
                                 class="task-action"
                                 data-task-action="toggle"
-                                data-task-id="${escapeHTML(task.id)}">
+                                data-task-id="${escapeHTML(task.id)}"
+                                ${disabled}>
                                 ${actionText}
                             </button>
 
@@ -439,7 +472,8 @@ document.addEventListener("DOMContentLoaded", function () {
                                 type="button"
                                 class="task-action"
                                 data-task-action="edit"
-                                data-task-id="${escapeHTML(task.id)}">
+                                data-task-id="${escapeHTML(task.id)}"
+                                ${disabled}>
                                 ✏️ Sửa
                             </button>
 
@@ -447,7 +481,8 @@ document.addEventListener("DOMContentLoaded", function () {
                                 type="button"
                                 class="task-action task-action-delete"
                                 data-task-action="delete"
-                                data-task-id="${escapeHTML(task.id)}">
+                                data-task-id="${escapeHTML(task.id)}"
+                                ${disabled}>
                                 🗑 Xóa
                             </button>
 
@@ -464,10 +499,11 @@ document.addEventListener("DOMContentLoaded", function () {
     function renderAll() {
         updateStats();
         renderTasks();
+        setBusy(busy);
     }
 
     // ==========================================
-    // 9. ĐẶT LẠI FORM
+    // 10. DAT LAI FORM
     // ==========================================
 
     function resetForm() {
@@ -489,10 +525,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ==========================================
-    // 10. MỞ FORM CHỈNH SỬA
+    // 11. MO FORM CHINH SUA
     // ==========================================
 
     function editTask(task) {
+        if (busy || !ready) return;
+
         editingId.value = task.id;
 
         nameInput.value = task.name;
@@ -517,10 +555,14 @@ document.addEventListener("DOMContentLoaded", function () {
             `Đang chỉnh sửa: ${task.name}`
         );
 
-        $("them-cong-viec").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+        const section = $("them-cong-viec");
+
+        if (section) {
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
 
         nameInput.focus({
             preventScroll: true
@@ -528,11 +570,19 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ==========================================
-    // 11. THÊM / CẬP NHẬT CÔNG VIỆC
+    // 12. THEM / SUA CONG VIEC TRONG MYSQL
     // ==========================================
 
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
         event.preventDefault();
+
+        if (!ready || busy) {
+            showMessage(
+                "Chưa kết nối MySQL. Không thể lưu.",
+                "error"
+            );
+            return;
+        }
 
         const name = nameInput.value.trim();
         const deadline = deadlineInput.value;
@@ -540,7 +590,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const description =
             descriptionInput.value.trim();
 
-        if (name.length < 3 || name.length > 100) {
+        if (
+            name.length < 3 ||
+            name.length > 100
+        ) {
             showMessage(
                 "Tên công việc phải có từ 3 đến 100 ký tự.",
                 "error"
@@ -557,174 +610,287 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const id = editingId.value;
-
         const isEditing = id !== "";
 
-        let nextTasks;
+        const previousTask = isEditing
+            ? tasks.find(task => task.id === id)
+            : null;
 
-        if (isEditing) {
-
-            if (!tasks.some(task => task.id === id)) {
-                showMessage(
-                    "Không tìm thấy công việc cần chỉnh sửa.",
-                    "error"
-                );
-                return;
-            }
-
-            nextTasks = tasks.map(task =>
-                task.id === id
-                    ? {
-                        ...task,
-                        name,
-                        deadline,
-                        description
-                    }
-                    : task
+        if (isEditing && !previousTask) {
+            showMessage(
+                "Không tìm thấy công việc cần chỉnh sửa.",
+                "error"
             );
-
-        } else {
-
-            nextTasks = [
-                ...tasks,
-                {
-                    id: makeId(),
-                    name,
-                    deadline,
-                    description,
-                    completed: false,
-                    icon: "📝"
-                }
-            ];
-        }
-
-        if (!persist(nextTasks)) {
             return;
         }
 
-        resetForm();
+        setBusy(true);
 
         showMessage(
-            isEditing
-                ? "Đã cập nhật công việc thành công!"
-                : "Đã thêm công việc thành công!"
+            "Đang lưu công việc vào MySQL..."
         );
 
-        $("danh-sach-cong-viec").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+        try {
+            const result = await apiRequest(
+                "POST",
+                {
+                    action: isEditing
+                        ? "update"
+                        : "create",
+
+                    ...(isEditing ? { id } : {}),
+
+                    name,
+                    dueDate: deadline,
+                    description
+                }
+            );
+
+            if (
+                !result.task ||
+                !result.task.id
+            ) {
+                throw new Error(
+                    "API chưa trả về mã công việc."
+                );
+            }
+
+            const saved = {
+                id: String(result.task.id),
+                name,
+                deadline,
+                description,
+
+                completed: isEditing
+                    ? previousTask.completed
+                    : false,
+
+                icon: isEditing
+                    ? previousTask.icon
+                    : "📝"
+            };
+
+            if (isEditing) {
+                tasks = tasks.map(task =>
+                    task.id === id
+                        ? saved
+                        : task
+                );
+            } else {
+                tasks.push(saved);
+            }
+
+            resetForm();
+            renderAll();
+
+            showMessage(
+                isEditing
+                    ? "Đã cập nhật công việc trong MySQL!"
+                    : "Đã thêm công việc vào MySQL!"
+            );
+
+            const section =
+                $("danh-sach-cong-viec");
+
+            if (section) {
+                section.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+
+        } catch (error) {
+            console.error(
+                "Lỗi lưu công việc:",
+                error
+            );
+
+            showMessage(
+                "Không thể lưu: " + error.message,
+                "error"
+            );
+
+        } finally {
+            setBusy(false);
+        }
     });
 
     // ==========================================
-    // 12. NHẬP LẠI / HỦY CHỈNH SỬA
+    // 13. NHAP LAI / HUY CHINH SUA
     // ==========================================
 
-    resetButton.addEventListener("click", function () {
-        resetForm();
-        showMessage("");
-    });
+    resetButton.addEventListener(
+        "click",
+        function () {
+            if (busy) return;
+
+            resetForm();
+            showMessage("");
+        }
+    );
 
     // ==========================================
-    // 13. HOÀN THÀNH / SỬA / XÓA
+    // 14. HOAN THANH / SUA / XOA
     // ==========================================
 
-    list.addEventListener("click", function (event) {
-
+    list.addEventListener("click", async function (event) {
         const button = event.target.closest(
             "button[data-task-action]"
         );
 
-        if (!button || !list.contains(button)) {
+        if (
+            !button ||
+            !list.contains(button) ||
+            busy ||
+            !ready
+        ) {
             return;
         }
 
         const task = tasks.find(
-            item => item.id === button.dataset.taskId
+            item =>
+                item.id === button.dataset.taskId
         );
 
         if (!task) return;
 
-        const action = button.dataset.taskAction;
+        const action =
+            button.dataset.taskAction;
 
-        // CHỈNH SỬA
+        // SUA
         if (action === "edit") {
             editTask(task);
             return;
         }
 
-        // ĐÁNH DẤU HOÀN THÀNH / CHƯA HOÀN THÀNH
-        if (action === "toggle") {
-
-            const nextTasks = tasks.map(item =>
-                item.id === task.id
-                    ? {
-                        ...item,
-                        completed: !item.completed
-                    }
-                    : item
-            );
-
-            if (persist(nextTasks)) {
-                showMessage(
-                    task.completed
-                        ? "Đã chuyển về Chưa hoàn thành."
-                        : "Đã đánh dấu hoàn thành."
-                );
-            }
-
+        // XAC NHAN XOA
+        if (
+            action === "delete" &&
+            !window.confirm(
+                `Bạn có chắc muốn xóa công việc "${task.name}" không?`
+            )
+        ) {
             return;
         }
 
-        // XÓA CÔNG VIỆC
-        if (action === "delete") {
+        if (
+            action !== "toggle" &&
+            action !== "delete"
+        ) {
+            return;
+        }
 
-            const confirmed = window.confirm(
-                `Bạn có chắc muốn xóa công việc "${task.name}" không?`
-            );
+        setBusy(true);
 
-            if (!confirmed) return;
+        showMessage(
+            action === "delete"
+                ? "Đang xóa công việc trong MySQL..."
+                : "Đang cập nhật trạng thái trong MySQL..."
+        );
 
-            const nextTasks = tasks.filter(
-                item => item.id !== task.id
-            );
+        try {
+            // DANH DAU HOAN THANH
+            if (action === "toggle") {
+                const nextCompleted =
+                    !task.completed;
 
-            if (persist(nextTasks)) {
+                const result = await apiRequest(
+                    "POST",
+                    {
+                        action: "toggle",
+                        id: task.id,
+                        completed: nextCompleted
+                    }
+                );
 
-                if (editingId.value === task.id) {
+                task.completed =
+                    result.completed === true;
+
+                renderAll();
+
+                showMessage(
+                    task.completed
+                        ? "Đã đánh dấu hoàn thành trong MySQL!"
+                        : "Đã chuyển về Chưa hoàn thành trong MySQL!"
+                );
+
+            } else {
+                // XOA CONG VIEC
+                await apiRequest(
+                    "POST",
+                    {
+                        action: "delete",
+                        id: task.id
+                    }
+                );
+
+                tasks = tasks.filter(
+                    item => item.id !== task.id
+                );
+
+                if (
+                    editingId.value === task.id
+                ) {
                     resetForm();
                 }
 
+                renderAll();
+
                 showMessage(
-                    "Đã xóa công việc thành công!"
+                    "Đã xóa công việc khỏi MySQL!"
                 );
             }
+
+        } catch (error) {
+            console.error(
+                "Lỗi xử lý công việc:",
+                error
+            );
+
+            showMessage(
+                "Thao tác thất bại: " +
+                error.message,
+                "error"
+            );
+
+        } finally {
+            setBusy(false);
         }
     });
 
     // ==========================================
-    // 14. TÌM KIẾM VÀ LỌC TRẠNG THÁI
+    // 15. TIM KIEM VA LOC TRANG THAI
     // ==========================================
 
-    filterForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-        renderTasks();
-    });
+    filterForm.addEventListener(
+        "submit",
+        function (event) {
+            event.preventDefault();
+
+            renderTasks();
+            setBusy(busy);
+        }
+    );
 
     searchInput.addEventListener(
         "input",
-        renderTasks
+        function () {
+            renderTasks();
+            setBusy(busy);
+        }
     );
 
     statusFilter.addEventListener(
         "change",
-        renderTasks
+        function () {
+            renderTasks();
+            setBusy(busy);
+        }
     );
 
     // ==========================================
-    // 15. KHỞI TẠO GIAO DIỆN
+    // 16. KHOI TAO
     // ==========================================
 
-    renderAll();
-
+    loadTasks();
 });

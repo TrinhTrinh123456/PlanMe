@@ -4303,3 +4303,17 @@ body > header nav .nav-register:hover {
 .calendar-page #mini-calendar-body td.selected-date {
     background: transparent;
 }
+
+
+/* ==========================================
+   PLANME - SUA LOI 7 COT LICH THANG KHONG DEU
+   ========================================== */
+
+.calendar-page .planme-month-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.calendar-page .planme-month-table thead th {
+    width: calc(100% / 7);
+}

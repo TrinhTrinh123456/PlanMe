@@ -1,15 +1,14 @@
+
 "use strict";
 
 // ==========================================
 // PLANME - MAIN.JS
 // Lịch ngày / tuần / tháng
-// Thêm / sửa / xóa sự kiện
-// Chọn ngày trên lịch nhỏ
-// Tìm kiếm sự kiện trên thanh công cụ
-// Giờ 24h và lưu localStorage
+// Quản lý sự kiện bằng PHP API + MySQL
+// Mỗi tài khoản có dữ liệu riêng
 // ==========================================
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
     if (!document.querySelector(".calendar-page")) return;
 
     const $ = id => document.getElementById(id);
@@ -18,206 +17,116 @@ document.addEventListener("DOMContentLoaded", function () {
     // 1. PHẦN TỬ HTML
     // ==========================================
 
-    const previousButton = $("previous-week");
-    const nextButton = $("next-week");
-    const todayButton = $("today-button");
-    const periodTitle = $("calendar-period");
-    const calendarDisplay = $("calendar-display");
+    const prevBtn = $("previous-week");
+    const nextBtn = $("next-week");
+    const todayBtn = $("today-button");
+
+    const period = $("calendar-period");
+    const display = $("calendar-display");
     const headingMonth = $("calendar-heading-month");
+
+    const miniTitle = $("mini-calendar-title");
+    const miniBody = $("mini-calendar-body");
+
+    const openBtn = $("open-event-form");
+    const formSection = $("event-form");
+    const form = $("add-event-form");
+
+    const editingId = $("editing-event-id");
+    const formTitle = $("event-form-title");
+    const formMessage = $("event-form-message");
+
+    const nameInput = $("event-name");
+    const dateInput = $("event-date");
+    const startInput = $("event-start");
+    const endInput = $("event-end");
+
+    const categoryInput = $("event-category");
+    const descInput = $("event-description");
+
+    const saveBtn = $("save-event-button");
+    const cancelBtn = $("cancel-edit-button");
+    const deleteBtn = $("delete-event-button");
+
+    const sh = $("event-start-hour");
+    const sm = $("event-start-minute");
+    const eh = $("event-end-hour");
+    const em = $("event-end-minute");
+
+    const searchForm = $("search-event-form");
+    const searchInput = $("search-event");
+
+    const searchSection = document.querySelector(
+        ".calendar-search"
+    );
+
+    const toolbar = document.querySelector(
+        ".calendar-toolbar"
+    );
 
     const viewButtons = document.querySelectorAll(
         ".calendar-view-switch [data-view]"
     );
 
-    const miniTitle = $("mini-calendar-title");
-    const miniBody = $("mini-calendar-body");
-
-    const openEventForm = $("open-event-form");
-    const eventFormSection = $("event-form");
-    const eventForm = $("add-event-form");
-
-    const editingEventId = $("editing-event-id");
-    const eventFormTitle = $("event-form-title");
-    const eventFormMessage = $("event-form-message");
-
-    const eventNameInput = $("event-name");
-    const eventDateInput = $("event-date");
-    const eventStartInput = $("event-start");
-    const eventEndInput = $("event-end");
-    const eventCategoryInput = $("event-category");
-    const eventDescriptionInput = $("event-description");
-
-    const saveEventButton = $("save-event-button");
-    const cancelEditButton = $("cancel-edit-button");
-    const deleteEventButton = $("delete-event-button");
-
-    const startHourSelect = $("event-start-hour");
-    const startMinuteSelect = $("event-start-minute");
-    const endHourSelect = $("event-end-hour");
-    const endMinuteSelect = $("event-end-minute");
-
-    const searchForm = $("search-event-form");
-    const searchInput = $("search-event");
-    const searchSection = document.querySelector(
-        ".calendar-search"
-    );
-    const calendarToolbar = document.querySelector(
-        ".calendar-toolbar"
-    );
-
-    const required = [
-        previousButton, nextButton, todayButton,
-        periodTitle, calendarDisplay, miniTitle, miniBody,
-        eventFormSection, eventForm,
-        editingEventId, eventFormTitle, eventFormMessage,
-        eventNameInput, eventDateInput,
-        eventStartInput, eventEndInput,
-        eventCategoryInput, eventDescriptionInput,
-        saveEventButton, cancelEditButton, deleteEventButton,
-        startHourSelect, startMinuteSelect,
-        endHourSelect, endMinuteSelect
+    const essentials = [
+        prevBtn, nextBtn, todayBtn,
+        period, display, miniTitle, miniBody,
+        formSection, form, editingId,
+        formTitle, formMessage,
+        nameInput, dateInput,
+        startInput, endInput,
+        categoryInput, descInput,
+        saveBtn, cancelBtn, deleteBtn,
+        sh, sm, eh, em
     ];
 
-    if (required.some(element => !element)) {
+    if (essentials.some(node => !node)) {
         console.error(
-            "PlanMe: Thiếu phần tử HTML cần thiết."
+            "PlanMe: Thiếu phần tử HTML cho trang lịch."
         );
 
-        if (periodTitle) {
-            periodTitle.textContent = "Lỗi tải lịch";
+        if (period) {
+            period.textContent = "Lỗi tải lịch";
         }
 
         return;
     }
 
     // ==========================================
-    // 2. DỮ LIỆU
+    // 2. CẤU HÌNH VÀ DỮ LIỆU
     // ==========================================
 
-    const STORAGE_KEY = "planme_events_v1";
+    const API_URL = "api/su-kien.php";
     const HOUR_HEIGHT = 86;
 
-    let currentDate = new Date();
-    currentDate.setHours(12, 0, 0, 0);
-
-    let currentView = "week";
-    let highlightedEventId = null;
-
-    const weekdayNames = [
+    const weekdays = [
         "CN", "T2", "T3", "T4", "T5", "T6", "T7"
     ];
 
-    const sampleEvents = [
-        {
-            id: "sample-1",
-            name: "Học trên lớp",
-            date: "2026-10-12",
-            start: "08:00",
-            end: "09:00",
-            category: "study",
-            description: ""
-        },
-        {
-            id: "sample-2",
-            name: "Làm bài tập",
-            date: "2026-10-13",
-            start: "14:00",
-            end: "15:00",
-            category: "work",
-            description: ""
-        },
-        {
-            id: "sample-3",
-            name: "Học lập trình Web",
-            date: "2026-10-14",
-            start: "08:00",
-            end: "10:00",
-            category: "study",
-            description: ""
-        },
-        {
-            id: "sample-4",
-            name: "Họp nhóm đồ án",
-            date: "2026-10-14",
-            start: "14:00",
-            end: "15:30",
-            category: "work",
-            description: ""
-        },
-        {
-            id: "sample-5",
-            name: "Ôn tiếng Nhật",
-            date: "2026-10-14",
-            start: "19:00",
-            end: "20:00",
-            category: "study",
-            description: ""
-        },
-        {
-            id: "sample-6",
-            name: "Việc cá nhân",
-            date: "2026-10-16",
-            start: "09:00",
-            end: "10:00",
-            category: "personal",
-            description: ""
-        },
-        {
-            id: "sample-7",
-            name: "Deadline báo cáo",
-            date: "2026-10-16",
-            start: "17:00",
-            end: "18:00",
-            category: "deadline",
-            description: ""
-        }
-    ];
+    let currentDate = new Date();
 
-    function loadEvents() {
-        try {
-            const saved = localStorage.getItem(STORAGE_KEY);
+    currentDate.setHours(12, 0, 0, 0);
 
-            if (saved === null) {
-                return sampleEvents.map(item => ({ ...item }));
-            }
+    let view = "week";
+    let events = [];
 
-            const parsed = JSON.parse(saved);
+    let csrf = "";
+    let ready = false;
+    let busy = false;
 
-            if (!Array.isArray(parsed)) {
-                throw new Error("Dữ liệu không hợp lệ");
-            }
-
-            return parsed;
-        } catch (error) {
-            console.error("Lỗi đọc sự kiện:", error);
-            return sampleEvents.map(item => ({ ...item }));
-        }
-    }
-
-    let events = loadEvents();
-
-    function saveEvents() {
-        try {
-            localStorage.setItem(
-                STORAGE_KEY,
-                JSON.stringify(events)
-            );
-            return true;
-        } catch (error) {
-            console.error("Lỗi lưu sự kiện:", error);
-            return false;
-        }
-    }
+    let selectedHighlightId = "";
 
     // ==========================================
-    // 3. CÁC HÀM HỖ TRỢ
+    // 3. HÀM HỖ TRỢ
     // ==========================================
 
     function formatDate(date) {
         const year = date.getFullYear();
+
         const month = String(
             date.getMonth() + 1
         ).padStart(2, "0");
+
         const day = String(
             date.getDate()
         ).padStart(2, "0");
@@ -229,7 +138,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const [year, month, day] =
             value.split("-").map(Number);
 
-        return new Date(year, month - 1, day, 12);
+        return new Date(
+            year,
+            month - 1,
+            day,
+            12
+        );
     }
 
     function escapeHTML(value) {
@@ -243,12 +157,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         return String(value).replace(
             /[&<>"']/g,
-            character => replacements[character]
+            char => replacements[char]
         );
     }
 
-    function normalizeText(value) {
-        return String(value)
+    function normalizeText(text) {
+        return String(text)
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "")
             .replace(/đ/g, "d")
@@ -257,8 +171,8 @@ document.addEventListener("DOMContentLoaded", function () {
             .trim();
     }
 
-    function getMonday(date) {
-        const monday = new Date(date);
+    function getMonday(day) {
+        const monday = new Date(day);
 
         monday.setDate(
             monday.getDate() -
@@ -270,196 +184,288 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function getEventsByDate(date) {
         return events
-            .filter(item => item.date === formatDate(date))
-            .sort((a, b) => a.start.localeCompare(b.start));
+            .filter(
+                item => item.date === formatDate(date)
+            )
+            .sort(
+                (a, b) => a.start.localeCompare(b.start)
+            );
     }
 
-    function timeToMinutes(time) {
-        const [hours, minutes] =
-            time.split(":").map(Number);
-
-        return hours * 60 + minutes;
-    }
-
-    function generateEventId() {
-        if (
-            typeof crypto !== "undefined" &&
-            typeof crypto.randomUUID === "function"
-        ) {
-            return crypto.randomUUID();
-        }
-
-        return (
-            "event-" + Date.now() + "-" +
-            Math.random().toString(36).slice(2)
-        );
-    }
-
-    function getCategory(category) {
+    function getCategory(value) {
         const allowed = [
-            "study", "work", "personal", "deadline"
+            "study",
+            "work",
+            "personal",
+            "deadline"
         ];
 
-        return allowed.includes(category)
-            ? category
+        return allowed.includes(value)
+            ? value
             : "personal";
     }
 
-    function showMessage(message) {
-        eventFormMessage.textContent = message;
+    function minutes(time) {
+        const [hour, minute] =
+            time.split(":").map(Number);
+
+        return hour * 60 + minute;
+    }
+
+    function showMessage(text) {
+        formMessage.textContent = text;
     }
 
     // ==========================================
-    // 4. BỘ CHỌN GIỜ 24H
+    // 4. THÔNG BÁO TRẠNG THÁI MYSQL
     // ==========================================
 
-    function createTimeOptions(select, max, placeholder) {
-        select.innerHTML = "";
+    const statusBox = document.createElement("div");
 
-        const firstOption = document.createElement("option");
-        firstOption.value = "";
-        firstOption.textContent = placeholder;
+    statusBox.setAttribute("role", "status");
+    statusBox.className = "planme-api-status";
 
-        select.appendChild(firstOption);
+    display.insertAdjacentElement(
+        "beforebegin",
+        statusBox
+    );
 
-        for (let i = 0; i <= max; i++) {
-            const value = String(i).padStart(2, "0");
+    function setStatus(text, error = false) {
+        statusBox.textContent = text;
+        statusBox.hidden = !text;
 
-            const option = document.createElement("option");
-            option.value = value;
-            option.textContent = value;
+        statusBox.classList.toggle(
+            "is-error",
+            error
+        );
+    }
 
-            select.appendChild(option);
+    function setBusy(value) {
+        busy = value;
+
+        saveBtn.disabled = value || !ready;
+        deleteBtn.disabled = value || !ready;
+    }
+
+    // ==========================================
+    // 5. GỌI PHP API
+    // ==========================================
+
+    async function api(method, payload) {
+        const options = {
+            method: method,
+            credentials: "same-origin",
+            cache: "no-store",
+            headers: {
+                "Accept": "application/json"
+            }
+        };
+
+        if (payload) {
+            options.headers["Content-Type"] =
+                "application/json";
+
+            options.body = JSON.stringify({
+                ...payload,
+                csrf_token: csrf
+            });
+        }
+
+        const response = await fetch(
+            API_URL,
+            options
+        );
+
+        let result;
+
+        try {
+            result = await response.json();
+        } catch {
+            throw new Error(
+                "PHP không trả về JSON. " +
+                "Kiểm tra đường dẫn và PHP Server."
+            );
+        }
+
+        if (
+            !response.ok ||
+            result.ok !== true
+        ) {
+            throw new Error(
+                result.message ||
+                `Máy chủ báo lỗi ${response.status}.`
+            );
+        }
+
+        return result;
+    }
+
+    // ==========================================
+    // 6. TẢI SỰ KIỆN TỪ MYSQL
+    // ==========================================
+
+    async function loadEvents() {
+        ready = false;
+        setBusy(false);
+
+        setStatus(
+            "Đang tải lịch từ MySQL..."
+        );
+
+        try {
+            const result = await api("GET");
+
+            if (
+                !Array.isArray(result.events) ||
+                typeof result.csrf_token !== "string"
+            ) {
+                throw new Error(
+                    "Cấu trúc dữ liệu API không hợp lệ."
+                );
+            }
+
+            csrf = result.csrf_token;
+
+            events = result.events.map(item => ({
+                id: String(item.id),
+
+                name: String(
+                    item.name || ""
+                ),
+
+                date: String(
+                    item.date || ""
+                ),
+
+                start: String(
+                    item.start || ""
+                ).slice(0, 5),
+
+                end: String(
+                    item.end || ""
+                ).slice(0, 5),
+
+                category: getCategory(
+                    item.category
+                ),
+
+                description: String(
+                    item.description || ""
+                )
+            }));
+
+            ready = true;
+            setBusy(false);
+            setStatus("");
+
+            renderCalendar();
+            refreshSearch();
+
+        } catch (error) {
+            console.error(
+                "PlanMe API:",
+                error
+            );
+
+            events = [];
+
+            setStatus(
+                error.message +
+                " Chức năng lưu bị khóa để tránh mất dữ liệu.",
+                true
+            );
+
+            renderCalendar();
         }
     }
 
-    createTimeOptions(startHourSelect, 23, "Chọn giờ");
-    createTimeOptions(startMinuteSelect, 59, "Chọn phút");
-    createTimeOptions(endHourSelect, 23, "Chọn giờ");
-    createTimeOptions(endMinuteSelect, 59, "Chọn phút");
+    // ==========================================
+    // 7. BỘ CHỌN GIỜ 24H
+    // ==========================================
 
-    function syncTimeInput(type) {
+    function options(select, max, placeholder) {
+        select.innerHTML = `
+            <option value="">
+                ${placeholder}
+            </option>
+        `;
+
+        for (let i = 0; i <= max; i++) {
+            const value = String(i).padStart(
+                2,
+                "0"
+            );
+
+            select.add(
+                new Option(value, value)
+            );
+        }
+    }
+
+    options(sh, 23, "Chọn giờ");
+    options(sm, 59, "Chọn phút");
+    options(eh, 23, "Chọn giờ");
+    options(em, 59, "Chọn phút");
+
+    function syncTime(type) {
         const hour = type === "start"
-            ? startHourSelect
-            : endHourSelect;
+            ? sh
+            : eh;
 
         const minute = type === "start"
-            ? startMinuteSelect
-            : endMinuteSelect;
+            ? sm
+            : em;
 
         const hidden = type === "start"
-            ? eventStartInput
-            : eventEndInput;
+            ? startInput
+            : endInput;
 
         hidden.value = hour.value && minute.value
             ? `${hour.value}:${minute.value}`
             : "";
     }
 
-    function setTimePicker(type, value) {
+    function setTime(type, value) {
         const hour = type === "start"
-            ? startHourSelect
-            : endHourSelect;
+            ? sh
+            : eh;
 
         const minute = type === "start"
-            ? startMinuteSelect
-            : endMinuteSelect;
+            ? sm
+            : em;
 
-        if (!value) {
-            hour.value = "";
-            minute.value = "";
-        } else {
-            const parts = value.split(":");
-            hour.value = parts[0];
-            minute.value = parts[1];
-        }
+        const parts = value
+            ? value.split(":")
+            : ["", ""];
 
-        syncTimeInput(type);
+        hour.value = parts[0];
+        minute.value = parts[1];
+
+        syncTime(type);
     }
 
-    startHourSelect.addEventListener(
-        "change", () => syncTimeInput("start")
+    sh.addEventListener(
+        "change",
+        () => syncTime("start")
     );
 
-    startMinuteSelect.addEventListener(
-        "change", () => syncTimeInput("start")
+    sm.addEventListener(
+        "change",
+        () => syncTime("start")
     );
 
-    endHourSelect.addEventListener(
-        "change", () => syncTimeInput("end")
+    eh.addEventListener(
+        "change",
+        () => syncTime("end")
     );
 
-    endMinuteSelect.addEventListener(
-        "change", () => syncTimeInput("end")
+    em.addEventListener(
+        "change",
+        () => syncTime("end")
     );
 
     // ==========================================
-    // 5. HIỂN THỊ SỰ KIỆN
-    // ==========================================
-
-    function renderEvent(event) {
-        const id = escapeHTML(event.id);
-        const name = escapeHTML(event.name);
-        const start = escapeHTML(event.start);
-        const end = escapeHTML(event.end);
-
-        return `
-            <button
-                type="button"
-                class="calendar-event event-${getCategory(event.category)}"
-                data-event-id="${id}"
-                title="Nhấn để chỉnh sửa sự kiện">
-
-                ${name}
-
-                <small>${start} - ${end}</small>
-            </button>
-        `;
-    }
-
-    function renderTimedEvent(event, layout) {
-        const start = timeToMinutes(event.start);
-        const end = timeToMinutes(event.end);
-
-        const top = start / 60 * HOUR_HEIGHT;
-        const height = (end - start) / 60 * HOUR_HEIGHT;
-
-        const position = layout || {
-            column: 0,
-            total: 1
-        };
-
-        const width = 100 / position.total;
-        const left = width * position.column;
-
-        return `
-            <button
-                type="button"
-                class="calendar-event calendar-event-timed
-                       event-${getCategory(event.category)}"
-                data-event-id="${escapeHTML(event.id)}"
-                style="
-                    top:${top}px;
-                    height:${height}px;
-                    left:calc(${left}% + 3px);
-                    width:calc(${width}% - 6px);
-                "
-                title="${escapeHTML(event.name)}">
-
-                <span class="calendar-event-name">
-                    ${escapeHTML(event.name)}
-                </span>
-
-                <small>
-                    ${escapeHTML(event.start)} -
-                    ${escapeHTML(event.end)}
-                </small>
-            </button>
-        `;
-    }
-
-    // ==========================================
-    // 6. XỬ LÝ SỰ KIỆN TRÙNG GIỜ
+    // 8. SỰ KIỆN TRÙNG GIỜ
     // ==========================================
 
     function getTimedLayouts(dayEvents) {
@@ -467,261 +473,375 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const sorted = [...dayEvents].sort(
             (a, b) =>
-                timeToMinutes(a.start) -
-                timeToMinutes(b.start)
+                minutes(a.start) -
+                minutes(b.start)
         );
 
         let group = [];
         let groupEnd = -1;
 
-        function finishGroup() {
+        function finish() {
             if (!group.length) return;
 
             const columns = [];
 
-            for (const event of group) {
-                const start = timeToMinutes(event.start);
-                const end = timeToMinutes(event.end);
+            for (const item of group) {
+                const start = minutes(item.start);
+                const end = minutes(item.end);
 
-                let column = columns.findIndex(
-                    lastEnd => lastEnd <= start
+                let col = columns.findIndex(
+                    last => last <= start
                 );
 
-                if (column === -1) {
-                    column = columns.length;
+                if (col === -1) {
+                    col = columns.length;
                     columns.push(end);
                 } else {
-                    columns[column] = end;
+                    columns[col] = end;
                 }
 
-                layouts.set(String(event.id), {
-                    column,
-                    total: 1
-                });
+                layouts.set(
+                    String(item.id),
+                    {
+                        column: col,
+                        total: 1
+                    }
+                );
             }
 
-            for (const event of group) {
-                layouts.get(String(event.id)).total =
-                    columns.length;
+            for (const item of group) {
+                layouts.get(
+                    String(item.id)
+                ).total = columns.length;
             }
 
             group = [];
             groupEnd = -1;
         }
 
-        for (const event of sorted) {
-            const start = timeToMinutes(event.start);
-            const end = timeToMinutes(event.end);
+        for (const item of sorted) {
+            const start = minutes(item.start);
+            const end = minutes(item.end);
 
-            if (group.length && start >= groupEnd) {
-                finishGroup();
+            if (
+                group.length &&
+                start >= groupEnd
+            ) {
+                finish();
             }
 
-            group.push(event);
+            group.push(item);
             groupEnd = Math.max(groupEnd, end);
         }
 
-        finishGroup();
+        finish();
+
         return layouts;
     }
 
     // ==========================================
-    // 7. LƯỚI GIỜ LỊCH NGÀY / TUẦN
+    // 9. HIỂN THỊ SỰ KIỆN
+    // ==========================================
+
+    function renderTimed(
+        item,
+        layout = {
+            column: 0,
+            total: 1
+        }
+    ) {
+        const top =
+            minutes(item.start) / 60 * HOUR_HEIGHT;
+
+        const height =
+            (
+                minutes(item.end) -
+                minutes(item.start)
+            ) / 60 * HOUR_HEIGHT;
+
+        const width = 100 / layout.total;
+        const left = width * layout.column;
+
+        return `
+            <button
+                type="button"
+                class="calendar-event calendar-event-timed
+                       event-${getCategory(item.category)}"
+                data-event-id="${escapeHTML(item.id)}"
+                style="
+                    top:${top}px;
+                    height:${height}px;
+                    left:calc(${left}% + 3px);
+                    width:calc(${width}% - 6px);
+                "
+                title="${escapeHTML(item.name)}">
+
+                <span class="calendar-event-name">
+                    ${escapeHTML(item.name)}
+                </span>
+
+                <small>
+                    ${escapeHTML(item.start)} -
+                    ${escapeHTML(item.end)}
+                </small>
+
+            </button>
+        `;
+    }
+
+    function renderShort(item) {
+        return `
+            <button
+                type="button"
+                class="calendar-event
+                       event-${getCategory(item.category)}"
+                data-event-id="${escapeHTML(item.id)}"
+                title="Nhấn để chỉnh sửa sự kiện">
+
+                ${escapeHTML(item.name)}
+
+                <small>
+                    ${escapeHTML(item.start)} -
+                    ${escapeHTML(item.end)}
+                </small>
+
+            </button>
+        `;
+    }
+
+    // ==========================================
+    // 10. LƯỚI GIỜ NGÀY / TUẦN
     // ==========================================
 
     function renderTimeGrid(dates) {
-        let header = "";
-        let labels = "";
-        let columns = "";
+        const headers = dates.map(day => `
+            <div class="planme-time-day-header">
+                ${weekdays[day.getDay()]}
+                ${day.getDate()}/${day.getMonth() + 1}
+            </div>
+        `).join("");
 
-        for (const date of dates) {
-            header += `
-                <div class="planme-time-day-header">
-                    ${weekdayNames[date.getDay()]}
-                    ${date.getDate()}/${date.getMonth() + 1}
-                </div>
-            `;
-        }
-
-        for (let hour = 0; hour < 24; hour++) {
-            labels += `
+        const labels = Array.from(
+            { length: 24 },
+            (_, hour) => `
                 <div class="planme-hour-label">
                     ${String(hour).padStart(2, "0")}:00
                 </div>
-            `;
-        }
+            `
+        ).join("");
 
-        for (const date of dates) {
-            const dateString = formatDate(date);
-            let slots = "";
+        const columns = dates.map(day => {
+            const date = formatDate(day);
 
-            for (let hour = 0; hour < 24; hour++) {
-                const time =
-                    String(hour).padStart(2, "0") + ":00";
+            const slots = Array.from(
+                { length: 24 },
+                (_, hour) => {
+                    const time =
+                        `${String(hour).padStart(2, "0")}:00`;
 
-                slots += `
-                    <button
-                        type="button"
-                        class="planme-hour-slot"
-                        data-add-date="${dateString}"
-                        data-add-time="${time}"
-                        aria-label="Thêm sự kiện ${dateString} lúc ${time}">
-                        <span>+</span>
-                    </button>
-                `;
-            }
+                    return `
+                        <button
+                            type="button"
+                            class="planme-hour-slot"
+                            data-add-date="${date}"
+                            data-add-time="${time}"
+                            aria-label="Thêm sự kiện ${date} lúc ${time}">
 
-            const dayEvents = getEventsByDate(date);
-            const layouts = getTimedLayouts(dayEvents);
+                            <span>+</span>
+                        </button>
+                    `;
+                }
+            ).join("");
 
-            const eventHTML = dayEvents.map(item =>
-                renderTimedEvent(
+            const dayEvents = getEventsByDate(day);
+
+            const layouts = getTimedLayouts(
+                dayEvents
+            );
+
+            const eventHTML = dayEvents.map(
+                item => renderTimed(
                     item,
                     layouts.get(String(item.id))
                 )
             ).join("");
 
-            columns += `
+            return `
                 <div class="planme-day-column">
                     ${slots}
                     ${eventHTML}
                 </div>
             `;
-        }
+        }).join("");
 
         return `
             <div class="calendar-grid-wrapper">
+
                 <div
                     class="planme-time-grid"
                     style="--calendar-days:${dates.length}">
 
                     <div class="planme-time-header">
-                        <div class="planme-time-corner">Giờ</div>
-                        ${header}
+                        <div class="planme-time-corner">
+                            Giờ
+                        </div>
+
+                        ${headers}
                     </div>
 
                     <div class="planme-time-body">
                         <div class="planme-hour-labels">
                             ${labels}
                         </div>
+
                         ${columns}
                     </div>
+
                 </div>
             </div>
         `;
     }
 
     // ==========================================
-    // 8. LỊCH NGÀY
+    // 11. LỊCH NGÀY
     // ==========================================
 
     function renderDay() {
-        const dateText =
+        const label =
             currentDate.toLocaleDateString("vi-VN");
 
-        periodTitle.textContent = dateText;
+        period.textContent = label;
 
-        calendarDisplay.innerHTML = `
-            <h2>Lịch ngày ${dateText}</h2>
+        display.innerHTML = `
+            <h2>Lịch ngày ${label}</h2>
             ${renderTimeGrid([new Date(currentDate)])}
         `;
     }
 
     // ==========================================
-    // 9. LỊCH TUẦN
+    // 12. LỊCH TUẦN
     // ==========================================
 
     function renderWeek() {
         const monday = getMonday(currentDate);
         const sunday = new Date(monday);
 
-        sunday.setDate(monday.getDate() + 6);
+        sunday.setDate(
+            monday.getDate() + 6
+        );
 
-        periodTitle.textContent =
+        period.textContent =
             `${monday.toLocaleDateString("vi-VN")} – ` +
             `${sunday.toLocaleDateString("vi-VN")}`;
 
-        const dates = [];
+        const dates = Array.from(
+            { length: 7 },
+            (_, i) => {
+                const date = new Date(monday);
 
-        for (let i = 0; i < 7; i++) {
-            const date = new Date(monday);
-            date.setDate(monday.getDate() + i);
-            dates.push(date);
-        }
+                date.setDate(
+                    monday.getDate() + i
+                );
 
-        calendarDisplay.innerHTML = `
+                return date;
+            }
+        );
+
+        display.innerHTML = `
             <h2>Lịch tuần</h2>
             ${renderTimeGrid(dates)}
         `;
     }
 
     // ==========================================
-    // 10. LỊCH THÁNG
+    // 13. LỊCH THÁNG
     // ==========================================
 
     function renderMonth() {
         const year = currentDate.getFullYear();
         const month = currentDate.getMonth();
 
-        periodTitle.textContent =
+        period.textContent =
             `Tháng ${month + 1}/${year}`;
 
-        const daysInMonth =
-            new Date(year, month + 1, 0).getDate();
+        const days = new Date(
+            year,
+            month + 1,
+            0
+        ).getDate();
 
-        const firstDay = new Date(year, month, 1);
-        const offset = (firstDay.getDay() + 6) % 7;
+        const offset = (
+            new Date(
+                year,
+                month,
+                1
+            ).getDay() + 6
+        ) % 7;
 
-        const totalCells = Math.ceil(
-            (offset + daysInMonth) / 7
+        const cells = Math.ceil(
+            (offset + days) / 7
         ) * 7;
 
-        let rows = "";
+        let html = "";
 
-        for (let i = 0; i < totalCells; i++) {
-            if (i % 7 === 0) rows += "<tr>";
+        for (let i = 0; i < cells; i++) {
+            if (i % 7 === 0) {
+                html += "<tr>";
+            }
 
-            const dayNumber = i - offset + 1;
+            const day = i - offset + 1;
 
-            if (
-                dayNumber < 1 ||
-                dayNumber > daysInMonth
-            ) {
-                rows += "<td></td>";
+            if (day < 1 || day > days) {
+                html += "<td></td>";
             } else {
-                const date = new Date(
-                    year, month, dayNumber
+                const dateObj = new Date(
+                    year,
+                    month,
+                    day
                 );
 
-                const dateString = formatDate(date);
-                const dayEvents = getEventsByDate(date);
+                const date = formatDate(dateObj);
 
                 const isToday =
-                    dateString === formatDate(new Date());
+                    date === formatDate(new Date());
 
-                rows += `
+                html += `
                     <td class="${isToday ? "planme-today" : ""}">
+
                         <button
                             type="button"
                             class="calendar-day-button"
-                            data-add-date="${dateString}">
-                            ${dayNumber}
-                            <span class="calendar-day-add">+</span>
+                            data-add-date="${date}">
+
+                            ${day}
+
+                            <span class="calendar-day-add">
+                                +
+                            </span>
                         </button>
 
-                        ${dayEvents.map(renderEvent).join("")}
+                        ${getEventsByDate(dateObj)
+                            .map(renderShort)
+                            .join("")}
+
                     </td>
                 `;
             }
 
-            if (i % 7 === 6) rows += "</tr>";
+            if (i % 7 === 6) {
+                html += "</tr>";
+            }
         }
 
-        calendarDisplay.innerHTML = `
-            <h2>Lịch tháng ${month + 1}/${year}</h2>
+        display.innerHTML = `
+            <h2>
+                Lịch tháng ${month + 1}/${year}
+            </h2>
 
             <div class="calendar-grid-wrapper">
+
                 <table class="weekly-calendar-table planme-month-table">
+
                     <thead>
                         <tr>
                             <th>T2</th>
@@ -734,87 +854,101 @@ document.addEventListener("DOMContentLoaded", function () {
                         </tr>
                     </thead>
 
-                    <tbody>${rows}</tbody>
+                    <tbody>
+                        ${html}
+                    </tbody>
+
                 </table>
             </div>
         `;
     }
 
     // ==========================================
-    // 11. LỊCH THÁNG NHỎ
+    // 14. LỊCH THÁNG NHỎ
     // ==========================================
 
-    function renderMiniCalendar() {
-        if (!miniTitle || !miniBody) return;
-
+    function renderMini() {
         const year = currentDate.getFullYear();
         const month = currentDate.getMonth();
 
         miniTitle.textContent =
             `Tháng ${month + 1}/${year}`;
 
-        const daysInMonth =
-            new Date(year, month + 1, 0).getDate();
+        const days = new Date(
+            year,
+            month + 1,
+            0
+        ).getDate();
 
-        const firstDay = new Date(year, month, 1);
-        const offset = (firstDay.getDay() + 6) % 7;
+        const offset = (
+            new Date(
+                year,
+                month,
+                1
+            ).getDay() + 6
+        ) % 7;
 
-        const totalCells = Math.ceil(
-            (offset + daysInMonth) / 7
+        const cells = Math.ceil(
+            (offset + days) / 7
         ) * 7;
 
         let rows = "";
 
-        for (let i = 0; i < totalCells; i++) {
-            if (i % 7 === 0) rows += "<tr>";
+        for (let i = 0; i < cells; i++) {
+            if (i % 7 === 0) {
+                rows += "<tr>";
+            }
 
-            const dayNumber = i - offset + 1;
+            const day = i - offset + 1;
 
-            if (
-                dayNumber < 1 ||
-                dayNumber > daysInMonth
-            ) {
+            if (day < 1 || day > days) {
                 rows += "<td></td>";
             } else {
-                const date = new Date(
-                    year, month, dayNumber
+                const date = formatDate(
+                    new Date(year, month, day)
                 );
 
-                const dateString = formatDate(date);
-
-                const selected =
-                    dateString === formatDate(currentDate);
+                const active =
+                    date === formatDate(currentDate);
 
                 rows += `
-                    <td class="${selected ? "selected-date" : ""}">
+                    <td class="${active ? "selected-date" : ""}">
+
                         <button
                             type="button"
                             class="mini-calendar-day
-                                   ${selected ? "active" : ""}"
-                            data-mini-date="${dateString}"
-                            aria-label="Xem ngày ${dateString}">
-                            ${dayNumber}
+                                   ${active ? "active" : ""}"
+                            data-mini-date="${date}"
+                            aria-label="Xem ngày ${date}">
+
+                            ${day}
                         </button>
                     </td>
                 `;
             }
 
-            if (i % 7 === 6) rows += "</tr>";
+            if (i % 7 === 6) {
+                rows += "</tr>";
+            }
         }
 
         miniBody.innerHTML = rows;
     }
 
     // ==========================================
-    // 12. CẬP NHẬT LỊCH
+    // 15. HIỂN THỊ LỊCH
     // ==========================================
 
     function renderCalendar() {
         viewButtons.forEach(button => {
             const active =
-                button.dataset.view === currentView;
+                button.dataset.view === view;
 
-            button.classList.toggle("active", active);
+            button.classList.toggle(
+                "active",
+                active
+            );
+
             button.setAttribute(
                 "aria-pressed",
                 String(active)
@@ -823,88 +957,75 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (headingMonth) {
             headingMonth.textContent =
-                `Tháng ${currentDate.getMonth() + 1} năm ` +
-                currentDate.getFullYear();
+                `Tháng ${currentDate.getMonth() + 1} ` +
+                `năm ${currentDate.getFullYear()}`;
         }
 
-        if (currentView === "day") {
+        if (view === "day") {
             renderDay();
-        } else if (currentView === "week") {
+        } else if (view === "week") {
             renderWeek();
         } else {
             renderMonth();
         }
 
-        renderMiniCalendar();
+        renderMini();
     }
 
     // ==========================================
-    // 13. ĐIỀU HƯỚNG LỊCH
+    // 16. ĐIỀU HƯỚNG
     // ==========================================
 
     viewButtons.forEach(button => {
-        button.addEventListener("click", function () {
-            currentView = this.dataset.view;
-            highlightedEventId = null;
+        button.addEventListener("click", () => {
+            view = button.dataset.view;
+            selectedHighlightId = "";
             renderCalendar();
         });
     });
 
-    previousButton.addEventListener("click", function () {
-        highlightedEventId = null;
+    function navigate(direction) {
+        selectedHighlightId = "";
 
-        if (currentView === "day") {
+        if (view === "day") {
             currentDate.setDate(
-                currentDate.getDate() - 1
+                currentDate.getDate() + direction
             );
-        } else if (currentView === "week") {
+        } else if (view === "week") {
             currentDate.setDate(
-                currentDate.getDate() - 7
+                currentDate.getDate() +
+                7 * direction
             );
         } else {
             currentDate.setDate(1);
+
             currentDate.setMonth(
-                currentDate.getMonth() - 1
+                currentDate.getMonth() + direction
             );
         }
 
         renderCalendar();
-    });
+    }
 
-    nextButton.addEventListener("click", function () {
-        highlightedEventId = null;
+    prevBtn.addEventListener(
+        "click",
+        () => navigate(-1)
+    );
 
-        if (currentView === "day") {
-            currentDate.setDate(
-                currentDate.getDate() + 1
-            );
-        } else if (currentView === "week") {
-            currentDate.setDate(
-                currentDate.getDate() + 7
-            );
-        } else {
-            currentDate.setDate(1);
-            currentDate.setMonth(
-                currentDate.getMonth() + 1
-            );
-        }
+    nextBtn.addEventListener(
+        "click",
+        () => navigate(1)
+    );
 
-        renderCalendar();
-    });
-
-    todayButton.addEventListener("click", function () {
+    todayBtn.addEventListener("click", () => {
         currentDate = new Date();
         currentDate.setHours(12, 0, 0, 0);
 
-        highlightedEventId = null;
+        selectedHighlightId = "";
         renderCalendar();
     });
 
-    // ==========================================
-    // 14. CHỌN NGÀY TRÊN LỊCH NHỎ
-    // ==========================================
-
-    miniBody.addEventListener("click", function (event) {
+    miniBody.addEventListener("click", event => {
         const button = event.target.closest(
             "[data-mini-date]"
         );
@@ -915,129 +1036,84 @@ document.addEventListener("DOMContentLoaded", function () {
             button.dataset.miniDate
         );
 
-        currentView = "day";
-        highlightedEventId = null;
+        view = "day";
+        selectedHighlightId = "";
 
         renderCalendar();
 
-        calendarDisplay.scrollIntoView({
+        display.scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
     });
 
     // ==========================================
-    // 15. QUẢN LÝ FORM
+    // 17. QUẢN LÝ FORM SỰ KIỆN
     // ==========================================
 
-    function resetEventForm() {
-        eventForm.reset();
+    function resetForm() {
+        form.reset();
 
-        editingEventId.value = "";
-        saveEventButton.textContent = "Lưu sự kiện";
+        editingId.value = "";
 
-        cancelEditButton.hidden = true;
-        deleteEventButton.hidden = true;
+        saveBtn.textContent = "Lưu sự kiện";
 
-        eventFormTitle.textContent =
+        cancelBtn.hidden = true;
+        deleteBtn.hidden = true;
+
+        formTitle.textContent =
             "Thêm sự kiện mới";
 
-        setTimePicker("start", "");
-        setTimePicker("end", "");
+        setTime("start", "");
+        setTime("end", "");
 
         showMessage("");
     }
 
-    function scrollToEventForm() {
-        eventFormSection.scrollIntoView({
+    function scrollToForm() {
+        formSection.scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
 
-        eventNameInput.focus({
+        nameInput.focus({
             preventScroll: true
         });
     }
 
-    function openAddEventForm(date, time = "") {
-        resetEventForm();
+    function openAdd(date, time = "") {
+        resetForm();
 
-        eventDateInput.value = date;
+        dateInput.value = date;
 
         if (time) {
-            setTimePicker("start", time);
+            setTime("start", time);
 
-            const hour = Number(time.split(":")[0]);
+            const hour = Number(
+                time.split(":")[0]
+            );
 
             const endTime = hour < 23
                 ? `${String(hour + 1).padStart(2, "0")}:00`
                 : "23:59";
 
-            setTimePicker("end", endTime);
+            setTime("end", endTime);
         }
 
-        scrollToEventForm();
+        scrollToForm();
     }
 
-    if (openEventForm) {
-        openEventForm.addEventListener("click", function () {
-            openAddEventForm(
-                formatDate(currentDate)
-            );
-        });
-    }
+    function openEdit(item) {
+        resetForm();
 
-    // ==========================================
-    // 16. NHẤN VÀO LỊCH
-    // ==========================================
+        editingId.value = String(item.id);
+        nameInput.value = item.name;
+        dateInput.value = item.date;
 
-    calendarDisplay.addEventListener("click", function (event) {
-        const eventButton = event.target.closest(
-            "[data-event-id]"
-        );
+        setTime("start", item.start);
+        setTime("end", item.end);
 
-        if (eventButton) {
-            const selected = events.find(
-                item =>
-                    String(item.id) ===
-                    eventButton.dataset.eventId
-            );
-
-            if (selected) {
-                openEditEventForm(selected);
-            }
-
-            return;
-        }
-
-        const addButton = event.target.closest(
-            "[data-add-date]"
-        );
-
-        if (addButton) {
-            openAddEventForm(
-                addButton.dataset.addDate,
-                addButton.dataset.addTime || ""
-            );
-        }
-    });
-
-    // ==========================================
-    // 17. SỬA SỰ KIỆN
-    // ==========================================
-
-    function openEditEventForm(selected) {
-        resetEventForm();
-
-        editingEventId.value = String(selected.id);
-        eventNameInput.value = selected.name;
-        eventDateInput.value = selected.date;
-
-        setTimePicker("start", selected.start);
-        setTimePicker("end", selected.end);
-
-        eventDescriptionInput.value =
-            selected.description || "";
+        descInput.value = item.description || "";
 
         const categoryMap = {
             study: "hoc-tap",
@@ -1046,47 +1122,91 @@ document.addEventListener("DOMContentLoaded", function () {
             deadline: "deadline"
         };
 
-        eventCategoryInput.value =
-            categoryMap[selected.category] || "ca-nhan";
+        categoryInput.value =
+            categoryMap[item.category] ||
+            "ca-nhan";
 
-        saveEventButton.textContent =
+        saveBtn.textContent =
             "Cập nhật sự kiện";
 
-        cancelEditButton.hidden = false;
-        deleteEventButton.hidden = false;
+        cancelBtn.hidden = false;
+        deleteBtn.hidden = false;
 
-        eventFormTitle.textContent =
+        formTitle.textContent =
             "Chỉnh sửa sự kiện";
 
         showMessage(
-            "Đang chỉnh sửa: " + selected.name
+            "Đang chỉnh sửa: " + item.name
         );
 
-        scrollToEventForm();
+        scrollToForm();
     }
 
+    if (openBtn) {
+        openBtn.addEventListener("click", () => {
+            openAdd(formatDate(currentDate));
+        });
+    }
+
+    display.addEventListener("click", event => {
+        const itemBtn = event.target.closest(
+            "[data-event-id]"
+        );
+
+        if (itemBtn) {
+            const selected = events.find(
+                item =>
+                    String(item.id) ===
+                    itemBtn.dataset.eventId
+            );
+
+            if (selected) {
+                openEdit(selected);
+            }
+
+            return;
+        }
+
+        const add = event.target.closest(
+            "[data-add-date]"
+        );
+
+        if (add) {
+            openAdd(
+                add.dataset.addDate,
+                add.dataset.addTime || ""
+            );
+        }
+    });
+
     // ==========================================
-    // 18. THÊM / CẬP NHẬT SỰ KIỆN
+    // 18. THÊM / SỬA SỰ KIỆN VÀO MYSQL
     // ==========================================
 
-    eventForm.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async event => {
         event.preventDefault();
 
-        syncTimeInput("start");
-        syncTimeInput("end");
+        if (!ready || busy) {
+            showMessage(
+                "Chưa kết nối MySQL. Vui lòng kiểm tra lại."
+            );
 
-        const name = eventNameInput.value.trim();
-        const date = eventDateInput.value;
-        const start = eventStartInput.value;
-        const end = eventEndInput.value;
+            return;
+        }
 
-        const description =
-            eventDescriptionInput.value.trim();
+        syncTime("start");
+        syncTime("end");
+
+        const name = nameInput.value.trim();
+        const date = dateInput.value;
+        const start = startInput.value;
+        const end = endInput.value;
 
         if (name.length < 3) {
             showMessage(
                 "Tên sự kiện phải có ít nhất 3 ký tự."
             );
+
             return;
         }
 
@@ -1094,6 +1214,7 @@ document.addEventListener("DOMContentLoaded", function () {
             showMessage(
                 "Vui lòng nhập đầy đủ ngày và giờ."
             );
+
             return;
         }
 
@@ -1101,6 +1222,7 @@ document.addEventListener("DOMContentLoaded", function () {
             showMessage(
                 "Giờ kết thúc phải sau giờ bắt đầu."
             );
+
             return;
         }
 
@@ -1111,185 +1233,271 @@ document.addEventListener("DOMContentLoaded", function () {
             deadline: "deadline"
         };
 
-        const eventData = {
+        const category =
+            categoryMap[categoryInput.value] ||
+            "personal";
+
+        const data = {
             name,
             date,
             start,
             end,
-            category:
-                categoryMap[eventCategoryInput.value] ||
-                "personal",
-            description
+            category,
+            description: descInput.value.trim()
         };
 
-        const isEditing =
-            editingEventId.value !== "";
+        const id = editingId.value;
+        const isEdit = id !== "";
 
-        const previous = events.map(
-            item => ({ ...item })
-        );
-
-        let savedId;
-
-        if (isEditing) {
-            const index = events.findIndex(
-                item =>
-                    String(item.id) === editingEventId.value
+        if (
+            isEdit &&
+            !events.some(
+                item => String(item.id) === id
+            )
+        ) {
+            showMessage(
+                "Không tìm thấy sự kiện cần sửa."
             );
 
-            if (index === -1) {
-                showMessage(
-                    "Không tìm thấy sự kiện cần sửa."
-                );
-                return;
-            }
-
-            events[index] = {
-                ...events[index],
-                ...eventData
-            };
-
-            savedId = events[index].id;
-        } else {
-            savedId = generateEventId();
-
-            events.push({
-                id: savedId,
-                ...eventData
-            });
-        }
-
-        if (!saveEvents()) {
-            events = previous;
-            showMessage("Không thể lưu sự kiện.");
             return;
         }
 
-        resetEventForm();
-
-        currentDate = parseDate(date);
-        currentView = "day";
-
-        renderCalendar();
-        highlightAndScroll(savedId);
+        setBusy(true);
 
         showMessage(
-            isEditing
-                ? "Đã cập nhật sự kiện thành công!"
-                : "Đã thêm sự kiện thành công!"
+            "Đang lưu sự kiện vào MySQL..."
         );
 
-        refreshSearch();
+        try {
+            const result = await api(
+                "POST",
+                {
+                    action: isEdit
+                        ? "update"
+                        : "create",
+
+                    ...(isEdit ? { id } : {}),
+
+                    ...data
+                }
+            );
+
+            if (
+                !result.event ||
+                !result.event.id
+            ) {
+                throw new Error(
+                    "Máy chủ chưa trả về mã sự kiện."
+                );
+            }
+
+            const saved = {
+                ...data,
+                id: String(result.event.id)
+            };
+
+            if (isEdit) {
+                events = events.map(
+                    item =>
+                        String(item.id) === id
+                            ? saved
+                            : item
+                );
+            } else {
+                events.push(saved);
+            }
+
+            resetForm();
+
+            currentDate = parseDate(date);
+            view = "day";
+
+            renderCalendar();
+            highlightAndScroll(saved.id);
+            refreshSearch();
+
+            showMessage(
+                isEdit
+                    ? "Đã cập nhật sự kiện trong MySQL!"
+                    : "Đã thêm sự kiện vào MySQL!"
+            );
+
+        } catch (error) {
+            console.error(
+                "Lỗi lưu sự kiện:",
+                error
+            );
+
+            showMessage(
+                "Không thể lưu: " + error.message
+            );
+
+        } finally {
+            setBusy(false);
+        }
     });
 
     // ==========================================
-    // 19. XÓA SỰ KIỆN
+    // 19. XÓA SỰ KIỆN KHỎI MYSQL
     // ==========================================
 
-    deleteEventButton.addEventListener("click", function () {
-        const id = editingEventId.value;
-
-        if (!id) return;
-
-        const selected = events.find(
-            item => String(item.id) === id
-        );
-
-        if (!selected) {
+    deleteBtn.addEventListener("click", async () => {
+        if (!ready || busy) {
             showMessage(
-                "Không tìm thấy sự kiện cần xóa."
+                "Chưa kết nối MySQL."
             );
+
             return;
         }
 
-        if (!window.confirm(
-            `Bạn có chắc muốn xóa "${selected.name}" không?`
+        const id = editingId.value;
+
+        const item = events.find(
+            event => String(event.id) === id
+        );
+
+        if (!id || !item) {
+            showMessage(
+                "Không tìm thấy sự kiện cần xóa."
+            );
+
+            return;
+        }
+
+        if (!confirm(
+            `Bạn có chắc muốn xóa "${item.name}" không?`
         )) {
             return;
         }
 
-        const previous = events.slice();
+        setBusy(true);
 
-        events = events.filter(
-            item => String(item.id) !== id
+        showMessage(
+            "Đang xóa sự kiện trong MySQL..."
         );
 
-        if (!saveEvents()) {
-            events = previous;
-            showMessage("Không thể xóa sự kiện.");
-            return;
+        try {
+            await api(
+                "POST",
+                {
+                    action: "delete",
+                    id
+                }
+            );
+
+            events = events.filter(
+                event =>
+                    String(event.id) !== id
+            );
+
+            resetForm();
+            renderCalendar();
+            refreshSearch();
+
+            showMessage(
+                "Đã xóa sự kiện khỏi MySQL!"
+            );
+
+        } catch (error) {
+            console.error(
+                "Lỗi xóa sự kiện:",
+                error
+            );
+
+            showMessage(
+                "Không thể xóa: " + error.message
+            );
+
+        } finally {
+            setBusy(false);
         }
-
-        resetEventForm();
-        renderCalendar();
-        refreshSearch();
-
-        showMessage("Đã xóa sự kiện thành công!");
     });
 
-    cancelEditButton.addEventListener(
+    cancelBtn.addEventListener(
         "click",
-        resetEventForm
+        resetForm
     );
 
-    eventForm.addEventListener("reset", function () {
-        editingEventId.value = "";
-        saveEventButton.textContent = "Lưu sự kiện";
-        cancelEditButton.hidden = true;
-        deleteEventButton.hidden = true;
+    form.addEventListener("reset", () => {
+        editingId.value = "";
 
-        eventFormTitle.textContent = "Thêm sự kiện mới";
+        saveBtn.textContent =
+            "Lưu sự kiện";
+
+        cancelBtn.hidden = true;
+        deleteBtn.hidden = true;
+
+        formTitle.textContent =
+            "Thêm sự kiện mới";
+
         showMessage("");
     });
 
     // ==========================================
-    // 20. CHUYỂN THANH TÌM KIẾM LÊN TRÊN
+    // 20. THANH TÌM KIẾM GỌN
     // ==========================================
 
-    if (calendarToolbar && searchSection && searchForm) {
-        // Di chuyển khung tìm kiếm sẵn có vào
-        // thanh công cụ, không tạo form thứ hai.
-        calendarToolbar.appendChild(searchSection);
+    if (
+        toolbar &&
+        searchSection &&
+        searchForm
+    ) {
+        toolbar.appendChild(searchSection);
 
         searchSection.classList.add(
             "planme-compact-search"
         );
 
-        const title = searchSection.querySelector("h2");
+        const title = searchSection.querySelector(
+            "h2"
+        );
 
-        if (title) title.hidden = true;
+        if (title) {
+            title.hidden = true;
+        }
 
-        const label = searchForm.querySelector("label");
+        const label = searchForm.querySelector(
+            "label"
+        );
 
         if (label) {
-            label.classList.add("planme-visually-hidden");
+            label.classList.add(
+                "planme-visually-hidden"
+            );
         }
 
         if (searchInput) {
-            searchInput.placeholder = "Tìm sự kiện...";
+            searchInput.placeholder =
+                "Tìm sự kiện...";
+
             searchInput.setAttribute(
                 "aria-label",
                 "Tìm kiếm sự kiện"
             );
         }
 
-        const searchButton = searchForm.querySelector(
+        const button = searchForm.querySelector(
             'button[type="submit"]'
         );
 
-        if (searchButton) {
-            searchButton.textContent = "Tìm";
+        if (button) {
+            button.textContent = "Tìm";
         }
     }
 
     // ==========================================
-    // 21. KHUNG KẾT QUẢ TÌM KIẾM
+    // 21. KẾT QUẢ TÌM KIẾM
     // ==========================================
 
-    const searchResults = document.createElement("div");
+    const searchResults = document.createElement(
+        "div"
+    );
 
     searchResults.id = "search-results";
-    searchResults.className = "planme-search-results";
+
+    searchResults.className =
+        "planme-search-results";
+
     searchResults.hidden = true;
 
     searchResults.setAttribute(
@@ -1297,34 +1505,39 @@ document.addEventListener("DOMContentLoaded", function () {
         "polite"
     );
 
-    if (calendarToolbar) {
-        calendarToolbar.insertAdjacentElement(
+    if (toolbar) {
+        toolbar.insertAdjacentElement(
             "afterend",
             searchResults
         );
     }
 
     function findEvents(keyword) {
-        const normalized = normalizeText(keyword);
+        const query = normalizeText(keyword);
 
-        if (!normalized) return [];
+        if (!query) {
+            return [];
+        }
 
         return events
             .filter(item =>
-                normalizeText(item.name).includes(normalized)
+                normalizeText(item.name)
+                    .includes(query)
             )
-            .sort((a, b) =>
-                a.date.localeCompare(b.date) ||
-                a.start.localeCompare(b.start)
+            .sort(
+                (a, b) =>
+                    a.date.localeCompare(b.date) ||
+                    a.start.localeCompare(b.start)
             );
     }
 
-    function renderSearchResults(keyword) {
+    function renderSearch(keyword) {
         const found = findEvents(keyword);
 
         if (!keyword.trim()) {
             searchResults.hidden = true;
             searchResults.innerHTML = "";
+
             return found;
         }
 
@@ -1336,13 +1549,28 @@ document.addEventListener("DOMContentLoaded", function () {
                     Không tìm thấy sự kiện phù hợp.
                 </p>
             `;
+
             return found;
         }
 
+        const categoryNames = {
+            study: "Học tập",
+            work: "Công việc",
+            personal: "Cá nhân",
+            deadline: "Deadline"
+        };
+
         let html = `
             <div class="planme-search-heading">
-                <strong>Kết quả tìm kiếm</strong>
-                <span>${found.length} sự kiện</span>
+
+                <strong>
+                    Kết quả tìm kiếm
+                </strong>
+
+                <span>
+                    ${found.length} sự kiện
+                </span>
+
             </div>
 
             <div class="planme-search-list">
@@ -1353,34 +1581,36 @@ document.addEventListener("DOMContentLoaded", function () {
                 item.date
             ).toLocaleDateString("vi-VN");
 
-            const categoryText = {
-                study: "Học tập",
-                work: "Công việc",
-                personal: "Cá nhân",
-                deadline: "Deadline"
-            }[item.category] || "Cá nhân";
-
             html += `
                 <button
                     type="button"
                     class="planme-search-item"
                     data-search-event-id="${escapeHTML(item.id)}">
 
-                    <span class="planme-search-dot
-                                 event-${getCategory(item.category)}">
+                    <span
+                        class="planme-search-dot
+                               event-${getCategory(item.category)}">
                     </span>
 
                     <span class="planme-search-item-info">
-                        <strong>${escapeHTML(item.name)}</strong>
+
+                        <strong>
+                            ${escapeHTML(item.name)}
+                        </strong>
+
                         <small>
                             ${dateText} ·
                             ${escapeHTML(item.start)} -
                             ${escapeHTML(item.end)} ·
-                            ${categoryText}
+                            ${categoryNames[item.category] || "Cá nhân"}
                         </small>
+
                     </span>
 
-                    <span aria-hidden="true">›</span>
+                    <span aria-hidden="true">
+                        ›
+                    </span>
+
                 </button>
             `;
         }
@@ -1388,6 +1618,7 @@ document.addEventListener("DOMContentLoaded", function () {
         html += "</div>";
 
         searchResults.innerHTML = html;
+
         return found;
     }
 
@@ -1397,28 +1628,30 @@ document.addEventListener("DOMContentLoaded", function () {
             searchInput.value.trim() &&
             !searchResults.hidden
         ) {
-            renderSearchResults(searchInput.value);
+            renderSearch(
+                searchInput.value
+            );
         }
     }
 
     // ==========================================
-    // 22. CHUYỂN ĐẾN ĐÚNG SỰ KIỆN
+    // 22. ĐI ĐẾN SỰ KIỆN ĐƯỢC TÌM
     // ==========================================
 
     function highlightAndScroll(id) {
-        highlightedEventId = String(id);
+        selectedHighlightId = String(id);
 
-        requestAnimationFrame(function () {
-            const buttons = Array.from(
-                calendarDisplay.querySelectorAll(
+        requestAnimationFrame(() => {
+            const buttons = [
+                ...display.querySelectorAll(
                     "[data-event-id]"
                 )
-            );
+            ];
 
             const target = buttons.find(
                 button =>
                     button.dataset.eventId ===
-                    highlightedEventId
+                    selectedHighlightId
             );
 
             if (!target) return;
@@ -1441,12 +1674,12 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    function goToEvent(selected) {
-        currentDate = parseDate(selected.date);
-        currentView = "day";
+    function goToEvent(item) {
+        currentDate = parseDate(item.date);
+        view = "day";
 
         renderCalendar();
-        highlightAndScroll(selected.id);
+        highlightAndScroll(item.id);
     }
 
     // ==========================================
@@ -1454,61 +1687,63 @@ document.addEventListener("DOMContentLoaded", function () {
     // ==========================================
 
     if (searchForm && searchInput) {
-        searchForm.addEventListener("submit", function (event) {
-            event.preventDefault();
+        searchForm.addEventListener(
+            "submit",
+            event => {
+                event.preventDefault();
 
-            const keyword = searchInput.value.trim();
-            const found = renderSearchResults(keyword);
+                const found = renderSearch(
+                    searchInput.value.trim()
+                );
 
-            // Chỉ có 1 kết quả: chuyển đến ngay.
-            if (found.length === 1) {
-                goToEvent(found[0]);
+                if (found.length === 1) {
+                    goToEvent(found[0]);
+                }
             }
+        );
 
-            // Nhiều kết quả: hiển thị danh sách.
-        });
+        searchInput.addEventListener(
+            "input",
+            () => renderSearch(searchInput.value)
+        );
 
-        searchInput.addEventListener("input", function () {
-            renderSearchResults(this.value);
-        });
+        searchResults.addEventListener(
+            "click",
+            event => {
+                const button = event.target.closest(
+                    "[data-search-event-id]"
+                );
 
-        searchResults.addEventListener("click", function (event) {
-            const button = event.target.closest(
-                "[data-search-event-id]"
-            );
+                if (!button) return;
 
-            if (!button) return;
+                const item = events.find(
+                    event =>
+                        String(event.id) ===
+                        button.dataset.searchEventId
+                );
 
-            const selected = events.find(
-                item =>
-                    String(item.id) ===
-                    button.dataset.searchEventId
-            );
-
-            if (selected) {
-                goToEvent(selected);
+                if (item) {
+                    goToEvent(item);
+                }
             }
-        });
+        );
     }
 
     // ==========================================
-    // 24. GIAO DIỆN THANH TÌM KIẾM GỌN
+    // 24. CSS BỔ SUNG CHO LỊCH
     // ==========================================
 
-    const customStyle = document.createElement("style");
-    customStyle.id = "planme-search-style";
+    const style = document.createElement("style");
 
-    customStyle.textContent = `
-        /* Thanh công cụ */
+    style.id = "planme-calendar-custom-style";
 
+    style.textContent = `
         .calendar-page .calendar-toolbar {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
         }
-
-        /* Khung tìm kiếm nhỏ */
 
         .calendar-page .planme-compact-search {
             flex: 0 1 290px;
@@ -1584,8 +1819,6 @@ document.addEventListener("DOMContentLoaded", function () {
         .calendar-page .planme-compact-search button:hover {
             background: #358e7c;
         }
-
-        /* Danh sách kết quả */
 
         .calendar-page .planme-search-results {
             margin: 0 0 20px;
@@ -1682,22 +1915,12 @@ document.addEventListener("DOMContentLoaded", function () {
             font-size: 14px;
         }
 
-        /* Làm nổi bật kết quả trên lịch */
-
         .calendar-page .calendar-event.planme-search-highlight {
             outline: 3px solid #358e7c !important;
             outline-offset: 2px;
             box-shadow: 0 0 0 5px rgba(101,185,168,.18);
             z-index: 10;
         }
-
-        @media (max-width: 900px) {
-            .calendar-page .planme-compact-search {
-                flex: 1 1 100%;
-            }
-        }
-
-        /* Nút ngày trên lịch nhỏ */
 
         .calendar-page .mini-calendar-day {
             display: flex;
@@ -1729,13 +1952,39 @@ document.addEventListener("DOMContentLoaded", function () {
         .calendar-page #mini-calendar-body td.selected-date {
             background: transparent;
         }
+
+        .calendar-page .planme-api-status {
+            padding: 14px 16px;
+            margin: 0 0 16px;
+            border: 1px solid #cfe5de;
+            border-radius: 12px;
+            background: #e9f7f2;
+            color: #276a54;
+        }
+
+        .calendar-page .planme-api-status.is-error {
+            background: #fff0ef;
+            color: #9b3535;
+            border-color: #f0c8c4;
+        }
+
+        .calendar-page .planme-api-status[hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 900px) {
+            .calendar-page .planme-compact-search {
+                flex: 1 1 100%;
+            }
+        }
     `;
 
-    document.head.appendChild(customStyle);
+    document.head.appendChild(style);
 
     // ==========================================
-    // 25. HIỂN THỊ LỊCH LẦN ĐẦU
+    // 25. KHỞI TẠO LỊCH
     // ==========================================
 
     renderCalendar();
+    loadEvents();
 });
