@@ -9,6 +9,8 @@
 ini_set('session.use_strict_mode', '1');
 
 session_start();
+require_once __DIR__ . '/config/phan-quyen.php';
+planme_require_user($pdo);
 
 // Khong cho trinh duyet cache trang ca nhan
 header('Cache-Control: private, no-store, no-cache, must-revalidate');
@@ -143,25 +145,25 @@ session_write_close();
                         <a href="dashboard.php"
                            class="dashboard-active"
                            aria-current="page">
-                            🏠 Tổng quan
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10H3z M9 20v-7h6v7"/></svg> Tổng quan
                         </a>
                     </li>
 
                     <li>
                         <a href="lich-cua-toi.php">
-                            📅 Lịch của tôi
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/></svg> Lịch của tôi
                         </a>
                     </li>
 
                     <li>
                         <a href="cong-viec.php">
-                            ✅ Công việc &amp; Deadline
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg> Công việc &amp; Deadline
                         </a>
                     </li>
 
                     <li>
                         <a href="tai-khoan.php">
-                            👤 Tài khoản
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg> Tài khoản
                         </a>
                     </li>
 
@@ -170,7 +172,7 @@ session_write_close();
 
             <div class="dashboard-sidebar-bottom">
                 <a href="index.html">
-                    ← Về trang chủ
+                    <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> Về trang chủ
                 </a>
             </div>
 
@@ -217,7 +219,7 @@ session_write_close();
                         </span>
 
                         <h1>
-                            Xin chào, <?= e($hoTen) ?>! 👋
+                            Xin chào, <?= e($hoTen) ?>!
                         </h1>
 
                         <p id="dashboard-today-label">
@@ -242,7 +244,7 @@ session_write_close();
                     <article class="dashboard-stat-card">
 
                         <div class="dashboard-stat-icon stat-calendar">
-                            📅
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/></svg>
                         </div>
 
                         <p>Sự kiện hôm nay</p>
@@ -261,7 +263,7 @@ session_write_close();
                     <article class="dashboard-stat-card">
 
                         <div class="dashboard-stat-icon stat-task">
-                            ✅
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>
                         </div>
 
                         <p>Công việc cần làm</p>
@@ -280,7 +282,7 @@ session_write_close();
                     <article class="dashboard-stat-card">
 
                         <div class="dashboard-stat-icon stat-deadline">
-                            ⏰
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
                         </div>
 
                         <p>Deadline sắp tới</p>
@@ -289,9 +291,18 @@ session_write_close();
                             00
                         </strong>
 
-                        <small>
-                            Chưa hoàn thành, hạn trong 7 ngày tới
-                        </small>
+                        <small>Hạn từ hôm nay đến 7 ngày tới</small>
+
+                        <div class="dashboard-deadline-breakdown">
+                            <div>
+                                <span>Từ lịch</span>
+                                <b id="dash-deadline-event-count">00</b>
+                            </div>
+                            <div>
+                                <span>Từ công việc</span>
+                                <b id="dash-deadline-task-count">00</b>
+                            </div>
+                        </div>
 
                     </article>
 
@@ -310,7 +321,7 @@ session_write_close();
                             </h2>
 
                             <a href="lich-cua-toi.php">
-                                Xem lịch →
+                                Xem lịch <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
                             </a>
 
                         </div>
@@ -336,7 +347,7 @@ session_write_close();
                             </h2>
 
                             <a href="cong-viec.php">
-                                Xem tất cả →
+                                Xem tất cả <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
                             </a>
 
                         </div>
@@ -364,7 +375,7 @@ session_write_close();
                         </h2>
 
                         <a href="cong-viec.php">
-                            Xem công việc →
+                            Xem công việc <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
                         </a>
 
                     </div>
@@ -380,11 +391,6 @@ session_write_close();
 
                 </section>
 
-                <!-- THONG TIN DONG BO -->
-                <p class="dashboard-demo-note">
-                    * Thống kê được đồng bộ từ MySQL
-                    theo tài khoản PlanMe đang đăng nhập.
-                </p>
 
             </main>
 

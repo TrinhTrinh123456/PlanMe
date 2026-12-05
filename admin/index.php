@@ -1,0 +1,14 @@
+<?php
+require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/layout.php';
+$stats = $pdo->query("SELECT COUNT(*) AS total, COALESCE(SUM(vai_tro = 'user' AND trang_thai = 'hoat_dong'), 0) AS active_users, COALESCE(SUM(vai_tro = 'user' AND trang_thai = 'bi_khoa'), 0) AS locked_users, COALESCE(SUM(vai_tro = 'admin'), 0) AS admins FROM nguoi_dung")->fetch(PDO::FETCH_ASSOC);
+admin_header('Tổng quan hệ thống', 'home', $admin);
+?>
+<p class="muted">Theo dõi số lượng tài khoản và tình trạng hoạt động của PlanMe.</p>
+<section class="stats">
+<?php foreach (['total'=>'Tổng tài khoản','active_users'=>'Người dùng hoạt động','locked_users'=>'Người dùng bị khóa','admins'=>'Quản trị viên'] as $key=>$label): ?>
+<article class="card"><p><?php if ($key === 'total'): ?><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.5"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 4a3.5 3.5 0 0 1 0 7m2 3a6 6 0 0 1 4 5v2"/></svg><?php elseif ($key === 'active_users'): ?><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg><?php elseif ($key === 'locked_users'): ?><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><?php else: ?><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6zM8 12l3 3 5-6"/></svg><?php endif; ?> <?= admin_h($label) ?></p><strong><?= admin_h($stats[$key]) ?></strong></article>
+<?php endforeach; ?>
+</section>
+<section class="card"><h2><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.5"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 4a3.5 3.5 0 0 1 0 7m2 3a6 6 0 0 1 4 5v2"/></svg> Quản lý tài khoản</h2><p class="muted">Tra cứu và cập nhật trạng thái tài khoản. Quản trị viên không xem mật khẩu hoặc lịch cá nhân của người dùng.</p><a class="button" href="nguoi-dung.php">Mở danh sách người dùng <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section>
+<?php admin_footer(); ?>

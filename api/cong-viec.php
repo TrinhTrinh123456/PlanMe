@@ -49,6 +49,10 @@ if (!$userId) {
 // ==========================================
 
 require_once dirname(__DIR__) . '/config/db.php';
+require_once dirname(__DIR__) . '/config/phan-quyen.php';
+$authorizedUser = planme_current_user($pdo);
+if (!$authorizedUser) { respond(401, ['ok' => false, 'message' => 'Phiên đăng nhập không hợp lệ hoặc tài khoản đã bị khóa.']); }
+if ($authorizedUser['vai_tro'] !== 'user') { respond(403, ['ok' => false, 'message' => 'Không có quyền sử dụng API cá nhân.']); }
 
 if (empty($_SESSION['planme_tasks_csrf'])) {
     $_SESSION['planme_tasks_csrf'] =

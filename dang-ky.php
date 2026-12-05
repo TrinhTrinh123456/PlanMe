@@ -112,9 +112,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
             $sql = '
                 INSERT INTO nguoi_dung
-                    (ho_ten, email, mat_khau_hash)
+                    (ho_ten, email, mat_khau_hash, vai_tro)
                 VALUES
-                    (:ho_ten, :email, :mat_khau_hash)
+                    (:ho_ten, :email, :mat_khau_hash, \'user\')
             ';
 
             $stmt = $pdo->prepare($sql);
@@ -331,11 +331,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                     role="status"
                 >
                     Tạo tài khoản thành công!
-                    Tài khoản đã được lưu vào MySQL.
 
                     <p>
                         <a href="dang-nhap.php">
-                            Đăng nhập ngay →
+                            Đăng nhập ngay <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
                         </a>
                     </p>
                 </div>
@@ -556,7 +555,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                     <button
                         type="submit"
                         class="register-submit">
-                        Tạo tài khoản →
+                        Tạo tài khoản <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
                     </button>
 
                     <button
@@ -581,11 +580,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
             </div>
 
-            <p class="register-note">
-                Thông tin tài khoản được lưu
-                trong MySQL. Mật khẩu được băm
-                một chiều trước khi lưu.
-            </p>
 
         </section>
 
@@ -608,7 +602,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             </p>
 
             <div class="register-benefit-item">
-                <span>📅</span>
+                <span><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/></svg></span>
 
                 <div>
                     <h3>Lịch cá nhân trực quan</h3>
@@ -621,7 +615,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             </div>
 
             <div class="register-benefit-item">
-                <span>✅</span>
+                <span><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg></span>
 
                 <div>
                     <h3>Quản lý công việc</h3>
@@ -634,7 +628,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             </div>
 
             <div class="register-benefit-item">
-                <span>⏰</span>
+                <span><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></span>
 
                 <div>
                     <h3>Theo dõi deadline</h3>

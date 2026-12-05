@@ -19,3 +19,5 @@ kiem-tra-login.php
 # Thư mục sao lưu
 backup/
 backups/
+# Cau hinh gui email rieng cua tung moi truong
+config/reset-mail.local.php

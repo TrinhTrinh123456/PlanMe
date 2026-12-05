@@ -6,6 +6,8 @@
 // ==========================================
 
 session_start();
+require_once __DIR__ . '/config/phan-quyen.php';
+planme_require_user($pdo);
 
 // ==========================================
 // 1. KIEM TRA DANG NHAP
@@ -218,6 +220,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 } else {
 
+                    // Đổi email và thu hồi các liên kết đặt lại mật khẩu trong cùng giao dịch.
+                    $pdo->beginTransaction();
+                    $current = $pdo->prepare('SELECT email FROM nguoi_dung WHERE id = :id FOR UPDATE');
+                    $current->execute([':id' => $userId]);
+                    $previousEmail = $current->fetchColumn();
+                    if ($previousEmail === false) throw new RuntimeException('Account missing');
                     // Luu vao MySQL
                     $update = $pdo->prepare(
                         'UPDATE nguoi_dung
@@ -233,6 +241,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ':id' => $userId
                     ]);
 
+                    if ($previousEmail !== $formEmail) {
+                        $revoke = $pdo->prepare('UPDATE dat_lai_mat_khau SET da_su_dung = 1 WHERE nguoi_dung_id = :id AND da_su_dung = 0');
+                        $revoke->execute([':id' => $userId]);
+                    }
+                    $pdo->commit();
+
                     // Dong bo PHP Session
                     $_SESSION['planme_user']['ho_ten'] =
                         $formName;
@@ -247,7 +261,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     exit;
                 }
 
-            } catch (PDOException $ex) {
+            } catch (Throwable $ex) {
+                if ($pdo->inTransaction()) $pdo->rollBack();
 
                 error_log(
                     'PlanMe tai-khoan update: ' .
@@ -328,19 +343,19 @@ if (function_exists('mb_strtoupper')) {
                 <ul>
                     <li>
                         <a href="dashboard.php">
-                            🏠 Tổng quan
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10H3z M9 20v-7h6v7"/></svg> Tổng quan
                         </a>
                     </li>
 
                     <li>
                         <a href="lich-cua-toi.php">
-                            📅 Lịch của tôi
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/></svg> Lịch của tôi
                         </a>
                     </li>
 
                     <li>
                         <a href="cong-viec.php">
-                            ✅ Công việc
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg> Công việc
                         </a>
                     </li>
 
@@ -348,7 +363,7 @@ if (function_exists('mb_strtoupper')) {
                         <a href="tai-khoan.php"
                            class="active"
                            aria-current="page">
-                            👤 Tài khoản
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg> Tài khoản
                         </a>
                     </li>
                 </ul>
@@ -414,7 +429,7 @@ if (function_exists('mb_strtoupper')) {
                            border-radius: 12px;
                        ">
 
-                        ✅ Đã cập nhật thông tin
+                        <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg> Đã cập nhật thông tin
                         tài khoản thành công!
 
                     </p>
@@ -465,7 +480,7 @@ if (function_exists('mb_strtoupper')) {
                         <div class="account-info-item">
 
                             <span class="account-info-icon">
-                                👤
+                                <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>
                             </span>
 
                             <div>
@@ -481,7 +496,7 @@ if (function_exists('mb_strtoupper')) {
                         <div class="account-info-item">
 
                             <span class="account-info-icon">
-                                ✉️
+                                <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>
                             </span>
 
                             <div>
@@ -611,11 +626,11 @@ if (function_exists('mb_strtoupper')) {
                         <div class="account-quick-links">
 
                             <a href="lich-cua-toi.php">
-                                📅 Xem lịch của tôi →
+                                <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/></svg> Xem lịch của tôi <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
                             </a>
 
                             <a href="cong-viec.php">
-                                ✅ Quản lý công việc →
+                                <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg> Quản lý công việc <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
                             </a>
 
                         </div>

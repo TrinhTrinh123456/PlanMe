@@ -30,16 +30,25 @@ function h($value): string
     );
 }
 
+$error = '';
+$email = '';
+$resetSuccess = !empty($_SESSION['planme_reset_success']);
+unset($_SESSION['planme_reset_success']);
+
+require_once __DIR__ . '/config/phan-quyen.php';
+$currentUser = planme_current_user($pdo);
+$loggedIn = $currentUser !== null;
+header('Cache-Control: private, no-store');
+if ($loggedIn) {
+    header('Location: ' . ($currentUser['vai_tro'] === 'admin' ? 'admin/index.php' : 'dashboard.php'), true, 303);
+    exit;
+}
+
 // Tạo CSRF token
 if (empty($_SESSION['planme_login_csrf'])) {
     $_SESSION['planme_login_csrf'] =
         bin2hex(random_bytes(32));
 }
-
-$error = '';
-$email = '';
-
-$loggedIn = !empty($_SESSION['planme_user']['id']);
 
 // ==========================================
 // 1. XỬ LÝ ĐĂNG NHẬP
@@ -83,7 +92,7 @@ if (
                     id,
                     ho_ten,
                     email,
-                    mat_khau_hash
+                    mat_khau_hash, vai_tro, trang_thai, phien_ban_phien
                 FROM nguoi_dung
                 WHERE email = :email
                 LIMIT 1
@@ -95,7 +104,7 @@ if (
                 ':email' => $email
             ]);
 
-            $user = $stmt->fetch();
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
             if (
                 $user &&
@@ -105,13 +114,24 @@ if (
                 )
             ) {
 
+                if ($user['trang_thai'] !== 'hoat_dong' || !in_array($user['vai_tro'], ['user', 'admin'], true)) {
+                    $error = 'Tài khoản đang bị khóa. Vui lòng liên hệ quản trị viên.';
+                } else {
+                // Ghi nhận thời điểm đăng nhập thành công theo múi giờ Việt Nam.
+                $lastLogin = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('Y-m-d H:i:s');
+                $updateLogin = $pdo->prepare('UPDATE nguoi_dung SET lan_dang_nhap_cuoi = :last_login WHERE id = :id AND trang_thai = :status AND phien_ban_phien = :version');
+                $updateLogin->execute([':last_login' => $lastLogin, ':id' => $user['id'], ':status' => 'hoat_dong', ':version' => $user['phien_ban_phien']]);
+
                 // Đổi Session ID khi đăng nhập
                 session_regenerate_id(true);
 
+                $_SESSION = [];
                 $_SESSION['planme_user'] = [
                     'id' => (int) $user['id'],
                     'ho_ten' => $user['ho_ten'],
-                    'email' => $user['email']
+                    'email' => $user['email'],
+                    'vai_tro' => $user['vai_tro'],
+                    'phien_ban_phien' => (int)$user['phien_ban_phien']
                 ];
 
                 $_SESSION['planme_logout_csrf'] =
@@ -120,15 +140,16 @@ if (
                 unset($_SESSION['planme_login_csrf']);
 
                 header(
-                    'Location: dang-nhap.php?login=success',
+                    'Location: ' . ($user['vai_tro'] === 'admin' ? 'admin/index.php' : 'dashboard.php'),
                     true,
                     303
                 );
 
                 exit;
+                }
+            } else {
+                $error = 'Email hoặc mật khẩu không đúng.';
             }
-
-            $error = 'Email hoặc mật khẩu không đúng.';
 
         } catch (PDOException $e) {
 
@@ -363,7 +384,7 @@ if (
                 <div class="planme-auth-links">
 
                     <a href="dashboard.php">
-                        Vào trang Tổng quan →
+                        Vào trang Tổng quan <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
                     </a>
 
                 </div>
@@ -390,12 +411,6 @@ if (
 
                 </form>
 
-                <p class="login-note">
-                    Phiên đăng nhập đã được lưu bằng
-                    PHP Session. Các trang HTML sẽ
-                    được kết nối theo tài khoản ở
-                    bước tiếp theo.
-                </p>
 
             <?php else: ?>
 
@@ -440,6 +455,10 @@ if (
                             $_SESSION['planme_login_csrf']
                         ) ?>"
                     >
+
+                    <?php if ($resetSuccess): ?>
+                        <p role="status" class="planme-auth-message planme-auth-success">Đặt lại mật khẩu thành công. Bạn có thể đăng nhập bằng mật khẩu mới.</p>
+                    <?php endif; ?>
 
                     <!-- EMAIL -->
                     <div class="login-field">
@@ -543,12 +562,14 @@ if (
 
                     </div>
 
+                    <p style="text-align:right;margin:0 0 12px"><a href="quen-mat-khau.php"><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><path d="m12 12 9 9m-5-5 3-3m0 6 3-3"/></svg> Quên mật khẩu?</a></p>
+
                     <!-- NÚT ĐĂNG NHẬP -->
                     <button
                         type="submit"
                         class="login-submit"
                     >
-                        Đăng nhập →
+                        Đăng nhập <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
                     </button>
 
                 </form>
@@ -595,7 +616,7 @@ if (
 
             <div class="login-benefit-item">
 
-                <span>📅</span>
+                <span><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/></svg></span>
 
                 <div>
                     <h3>Lịch trình rõ ràng</h3>
@@ -610,7 +631,7 @@ if (
 
             <div class="login-benefit-item">
 
-                <span>✅</span>
+                <span><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg></span>
 
                 <div>
                     <h3>Quản lý công việc</h3>
@@ -625,7 +646,7 @@ if (
 
             <div class="login-benefit-item">
 
-                <span>🌿</span>
+                <span><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-6 7-10 12-13M5 16C1 8 9 3 21 3c0 12-5 20-13 15"/></svg></span>
 
                 <div>
                     <h3>Đơn giản và dễ sử dụng</h3>

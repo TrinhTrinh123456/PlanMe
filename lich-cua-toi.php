@@ -119,26 +119,26 @@ session_write_close();
 
                 <li>
                     <a href="dashboard.php">
-                        🏠 Tổng quan
+                        <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10H3z M9 20v-7h6v7"/></svg> Tổng quan
                     </a>
                 </li>
 
                 <li>
                     <a href="lich-cua-toi.php"
                        aria-current="page">
-                        📅 Lịch của tôi
+                        <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/></svg> Lịch của tôi
                     </a>
                 </li>
 
                 <li>
                     <a href="cong-viec.php">
-                        ✅ Công việc &amp; Deadline
+                        <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg> Công việc &amp; Deadline
                     </a>
                 </li>
 
                 <li>
                     <a href="tai-khoan.php">
-                        👤 Tài khoản
+                        <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg> Tài khoản
                     </a>
                 </li>
 
@@ -212,7 +212,7 @@ session_write_close();
                     <button type="button"
                             id="previous-week"
                             aria-label="Khoảng thời gian trước">
-                        &lt;
+                        <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
                     </button>
 
                     <h2 id="calendar-period">
@@ -222,7 +222,7 @@ session_write_close();
                     <button type="button"
                             id="next-week"
                             aria-label="Khoảng thời gian sau">
-                        &gt;
+                        <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
                     </button>
 
                     <button type="button"

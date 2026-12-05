@@ -7,6 +7,8 @@
 ini_set('session.use_strict_mode', '1');
 
 session_start();
+require_once __DIR__ . '/config/phan-quyen.php';
+planme_require_user($pdo);
 
 // Khong cho luu cache trang ca nhan
 header('Cache-Control: private, no-store, no-cache, must-revalidate');
@@ -181,13 +183,13 @@ session_write_close();
                 <ul>
                     <li>
                         <a href="dashboard.php">
-                            🏠 Tổng quan
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10H3z M9 20v-7h6v7"/></svg> Tổng quan
                         </a>
                     </li>
 
                     <li>
                         <a href="lich-cua-toi.php">
-                            📅 Lịch của tôi
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/></svg> Lịch của tôi
                         </a>
                     </li>
 
@@ -195,20 +197,20 @@ session_write_close();
                         <a href="cong-viec.php"
    class="dashboard-active"
    aria-current="page">
-    ✅ Công việc &amp; Deadline
+    <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg> Công việc &amp; Deadline
 </a>
                     </li>
 
                     <li>
                         <a href="tai-khoan.php">
-                            👤 Tài khoản
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg> Tài khoản
                         </a>
                     </li>
                 </ul>
             </nav>
 
             <div class="dashboard-sidebar-bottom">
-                <a href="index.html">← Về trang chủ</a>
+                <a href="index.html"><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> Về trang chủ</a>
             </div>
 
         </aside>
@@ -248,7 +250,7 @@ session_write_close();
 
                     <a href="#them-cong-viec"
                        class="home-button">
-                        + Thêm công việc
+                        <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Thêm công việc
                     </a>
                 </section>
 
@@ -258,7 +260,7 @@ session_write_close();
 
                     <article class="tasks-stat-card">
                         <div class="tasks-stat-icon tasks-icon-all">
-                            📋
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6m-6 4h6"/></svg>
                         </div>
 
                         <p>Tổng số công việc</p>
@@ -268,7 +270,7 @@ session_write_close();
 
                     <article class="tasks-stat-card">
                         <div class="tasks-stat-icon tasks-icon-done">
-                            ✅
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>
                         </div>
 
                         <p>Đã hoàn thành</p>
@@ -278,7 +280,7 @@ session_write_close();
 
                     <article class="tasks-stat-card">
                         <div class="tasks-stat-icon tasks-icon-pending">
-                            ⏳
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3v4l5 5-5 5v4m10-18v4l-5 5 5 5v4"/></svg>
                         </div>
 
                         <p>Chưa hoàn thành</p>
@@ -336,7 +338,7 @@ session_write_close();
                         </div>
 
                         <button type="submit">
-                            🔍 Tìm kiếm
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg> Tìm kiếm
                         </button>
 
                     </form>
@@ -452,12 +454,6 @@ session_write_close();
                         aria-live="polite">
                     </p>
 
-                    <p class="tasks-note">
-                        * Dữ liệu hiện được lưu trong
-                        trình duyệt bằng localStorage.
-                        Khi tích hợp đăng nhập và MySQL,
-                        công việc sẽ được lưu theo tài khoản.
-                    </p>
 
                 </section>
 

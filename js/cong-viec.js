@@ -244,7 +244,7 @@ document.addEventListener("DOMContentLoaded", function () {
         renderAll();
 
         showMessage(
-            "Đang tải công việc từ MySQL..."
+            "Đang tải công việc..."
         );
 
         try {
@@ -256,7 +256,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 result.csrf_token === ""
             ) {
                 throw new Error(
-                    "Dữ liệu API không hợp lệ."
+                    "Không thể tải công việc. Vui lòng thử lại."
                 );
             }
 
@@ -357,7 +357,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!ready) {
             const text = loadError
                 ? "Không tải được công việc: " + loadError
-                : "Đang tải công việc từ MySQL...";
+                : "Đang tải công việc...";
 
             list.innerHTML = `
                 <p class="tasks-empty">
@@ -400,8 +400,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 : "Chưa hoàn thành";
 
             const actionText = task.completed
-                ? "↩ Chưa hoàn thành"
-                : "✓ Hoàn thành";
+                ? "Chưa hoàn thành"
+                : "Hoàn thành";
 
             const disabled = busy
                 ? "disabled"
@@ -416,7 +416,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <span
                             class="task-item-icon"
                             aria-hidden="true">
-                            ${escapeHTML(task.icon || "📝")}
+                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>
                         </span>
 
                         <div>
@@ -430,7 +430,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             }
 
                             <small>
-                                📅 Deadline:
+                                <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/></svg> Deadline:
 
                                 <time datetime="${escapeHTML(task.deadline)}">
                                     ${formatDate(task.deadline)}
@@ -441,7 +441,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                 ? `
                                     <div class="task-overdue">
                                         <small>
-                                            ⚠ Đã quá hạn
+                                            <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 18H2zM12 9v5m0 3v.1"/></svg> Đã quá hạn
                                         </small>
                                     </div>
                                   `
@@ -465,7 +465,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                 data-task-action="toggle"
                                 data-task-id="${escapeHTML(task.id)}"
                                 ${disabled}>
-                                ${actionText}
+                                ${task.completed ? `<svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h11a6 6 0 0 1 0 12M3 10l6-6m-6 6 6 6"/></svg>` : `<svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>`} ${actionText}
                             </button>
 
                             <button
@@ -474,7 +474,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                 data-task-action="edit"
                                 data-task-id="${escapeHTML(task.id)}"
                                 ${disabled}>
-                                ✏️ Sửa
+                                <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1zM14 6l4 4"/></svg> Sửa
                             </button>
 
                             <button
@@ -483,7 +483,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                 data-task-action="delete"
                                 data-task-id="${escapeHTML(task.id)}"
                                 ${disabled}>
-                                🗑 Xóa
+                                <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> Xóa
                             </button>
 
                         </div>
@@ -578,7 +578,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!ready || busy) {
             showMessage(
-                "Chưa kết nối MySQL. Không thể lưu.",
+                "Chưa tải được dữ liệu. Vui lòng thử lại.",
                 "error"
             );
             return;
@@ -627,7 +627,7 @@ document.addEventListener("DOMContentLoaded", function () {
         setBusy(true);
 
         showMessage(
-            "Đang lưu công việc vào MySQL..."
+            "Đang lưu công việc..."
         );
 
         try {
@@ -651,7 +651,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 !result.task.id
             ) {
                 throw new Error(
-                    "API chưa trả về mã công việc."
+                    "Không thể xác nhận công việc đã lưu. Vui lòng tải lại trang."
                 );
             }
 
@@ -685,8 +685,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             showMessage(
                 isEditing
-                    ? "Đã cập nhật công việc trong MySQL!"
-                    : "Đã thêm công việc vào MySQL!"
+                    ? "Cập nhật công việc thành công!"
+                    : "Thêm công việc thành công!"
             );
 
             const section =
@@ -784,8 +784,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         showMessage(
             action === "delete"
-                ? "Đang xóa công việc trong MySQL..."
-                : "Đang cập nhật trạng thái trong MySQL..."
+                ? "Đang xóa công việc..."
+                : "Đang cập nhật trạng thái..."
         );
 
         try {
@@ -810,8 +810,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 showMessage(
                     task.completed
-                        ? "Đã đánh dấu hoàn thành trong MySQL!"
-                        : "Đã chuyển về Chưa hoàn thành trong MySQL!"
+                        ? "Đã đánh dấu hoàn thành!"
+                        : "Đã chuyển về chưa hoàn thành!"
                 );
 
             } else {
@@ -837,7 +837,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 renderAll();
 
                 showMessage(
-                    "Đã xóa công việc khỏi MySQL!"
+                    "Xóa công việc thành công!"
                 );
             }
 
