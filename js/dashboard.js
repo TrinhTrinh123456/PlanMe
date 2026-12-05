@@ -155,7 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
             result = await response.json();
         } catch (error) {
             throw new Error(
-                "API không trả JSON. Hãy kiểm tra PHP Server."
+                "Không thể tải dữ liệu từ máy chủ. Vui lòng thử lại sau."
             );
         }
 

@@ -282,8 +282,8 @@ document.addEventListener("DOMContentLoaded", () => {
             result = await response.json();
         } catch {
             throw new Error(
-                "PHP không trả về JSON. " +
-                "Kiểm tra đường dẫn và PHP Server."
+               "Không thể tải dữ liệu từ máy chủ. " +
+               "Vui lòng thử lại sau."
             );
         }
 

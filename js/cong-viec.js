@@ -186,8 +186,8 @@ document.addEventListener("DOMContentLoaded", function () {
             result = await response.json();
         } catch (error) {
             throw new Error(
-                "API không trả JSON. " +
-                "Kiểm tra PHP Server cổng 8000."
+                    "Không thể tải dữ liệu từ máy chủ. " +
+                    "Vui lòng thử lại sau."
             );
         }
 
