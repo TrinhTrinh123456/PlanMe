@@ -384,7 +384,7 @@ if (
                 <div class="planme-auth-links">
 
                     <a href="dashboard.php">
-                        Vào trang Tổng quan <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                        Vào trang Tổng quan <svg class="pm-icon" width="18" height="18" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
                     </a>
 
                 </div>
@@ -562,14 +562,14 @@ if (
 
                     </div>
 
-                    <p style="text-align:right;margin:0 0 12px"><a href="quen-mat-khau.php"><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><path d="m12 12 9 9m-5-5 3-3m0 6 3-3"/></svg> Quên mật khẩu?</a></p>
+                    <p style="text-align:right;margin:0 0 12px"><a href="quen-mat-khau.php"><svg class="pm-icon" width="18" height="18" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><path d="m12 12 9 9m-5-5 3-3m0 6 3-3"/></svg> Quên mật khẩu?</a></p>
 
                     <!-- NÚT ĐĂNG NHẬP -->
                     <button
                         type="submit"
                         class="login-submit"
                     >
-                        Đăng nhập <svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                        Đăng nhập <svg class="pm-icon" width="18" height="18" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
                     </button>
 
                 </form>
@@ -616,7 +616,7 @@ if (
 
             <div class="login-benefit-item">
 
-                <span><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/></svg></span>
+                <span><svg class="pm-icon" width="18" height="18" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/></svg></span>
 
                 <div>
                     <h3>Lịch trình rõ ràng</h3>
@@ -631,7 +631,7 @@ if (
 
             <div class="login-benefit-item">
 
-                <span><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg></span>
+                <span><svg class="pm-icon" width="18" height="18" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg></span>
 
                 <div>
                     <h3>Quản lý công việc</h3>
@@ -646,7 +646,7 @@ if (
 
             <div class="login-benefit-item">
 
-                <span><svg class="pm-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-6 7-10 12-13M5 16C1 8 9 3 21 3c0 12-5 20-13 15"/></svg></span>
+                <span><svg class="pm-icon" width="18" height="18" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-6 7-10 12-13M5 16C1 8 9 3 21 3c0 12-5 20-13 15"/></svg></span>
 
                 <div>
                     <h3>Đơn giản và dễ sử dụng</h3>
