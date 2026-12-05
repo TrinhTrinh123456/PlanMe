@@ -12,6 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const todayCount = $("dash-today-count");
     const pendingCount = $("dash-pending-count");
     const upcomingCount = $("dash-upcoming-count");
+    const deadlineEventCount = $("dash-deadline-event-count");
+    const deadlineTaskCount = $("dash-deadline-task-count");
     const dateLabel = $("dashboard-today-label");
     const scheduleBox = $("dash-schedule");
     const taskList = $("dash-task-list");
@@ -19,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const required = [
         todayCount, pendingCount, upcomingCount, dateLabel,
+        deadlineEventCount, deadlineTaskCount,
         scheduleBox, taskList, deadlineBox
     ];
 
@@ -89,21 +92,23 @@ document.addEventListener("DOMContentLoaded", () => {
         todayCount.textContent = "…";
         pendingCount.textContent = "…";
         upcomingCount.textContent = "…";
+        deadlineEventCount.textContent = "…";
+        deadlineTaskCount.textContent = "…";
 
         scheduleBox.replaceChildren(
-            emptyText("Đang tải sự kiện từ MySQL...")
+            emptyText("Đang tải sự kiện...")
         );
 
         taskList.replaceChildren();
 
         const li = document.createElement("li");
         li.append(
-            emptyText("Đang tải công việc từ MySQL...")
+            emptyText("Đang tải công việc...")
         );
         taskList.append(li);
 
         deadlineBox.replaceChildren(
-            emptyText("Đang tải deadline từ MySQL...")
+            emptyText("Đang tải deadline...")
         );
     }
 
@@ -111,6 +116,8 @@ document.addEventListener("DOMContentLoaded", () => {
         todayCount.textContent = "—";
         pendingCount.textContent = "—";
         upcomingCount.textContent = "—";
+        deadlineEventCount.textContent = "—";
+        deadlineTaskCount.textContent = "—";
 
         const text =
             `Không tải được dữ liệu: ${errorMessage}`;
@@ -184,7 +191,9 @@ document.addEventListener("DOMContentLoaded", () => {
             date: String(item.date || ""),
             start: String(item.start || "").slice(0, 5),
             end: String(item.end || "").slice(0, 5),
-            category: String(item.category || "personal")
+            category: String(item.category || "personal"),
+            allDay: item.allDay === true || item.allDay === 1 || item.allDay === "1",
+            color: typeof item.color === "string" && /^#[0-9a-f]{6}$/i.test(item.color) ? item.color : ""
         };
     }
 
@@ -226,19 +235,24 @@ document.addEventListener("DOMContentLoaded", () => {
             row.className = "dashboard-schedule-item";
 
             const time = document.createElement("time");
-            time.dateTime = item.start;
-            time.textContent = item.start;
+            time.dateTime = item.allDay ? item.date : item.start;
+            time.textContent = item.allDay ? "Cả ngày" : item.start;
 
             const detail = document.createElement("div");
             detail.className =
                 styles[item.category] || styles.personal;
+            if (item.color) {
+                detail.style.backgroundColor = item.color + "33";
+                detail.style.borderLeft = "4px solid " + item.color;
+                detail.style.color = "#243D39";
+            }
 
             const title = document.createElement("strong");
             title.textContent = item.name;
 
             const hours = document.createElement("small");
             hours.textContent =
-                `${item.start} – ${item.end}`;
+                item.allDay ? "Cả ngày" : `${item.start} – ${item.end}`;
 
             detail.append(title, hours);
             row.append(time, detail);
@@ -331,6 +345,29 @@ document.addEventListener("DOMContentLoaded", () => {
     // 5. HIEN THI DEADLINE TRONG 7 NGAY
     // ==========================================
 
+    function collectUpcomingDeadlines(events, pending, today, deadlineLimit) {
+        const eventDeadlines = events
+            .filter(item => item.category === "deadline")
+            .map(item => ({
+                name: item.name,
+                deadline: item.date,
+                source: "event",
+                color: item.color
+            }));
+
+        const taskDeadlines = pending.map(item => ({
+            ...item,
+            source: "task"
+        }));
+
+        return [...eventDeadlines, ...taskDeadlines]
+            .filter(item =>
+                item.deadline >= today &&
+                item.deadline <= deadlineLimit
+            )
+            .sort((a, b) => a.deadline.localeCompare(b.deadline));
+    }
+
     function renderDeadlines(upcomingTasks, today) {
         deadlineBox.replaceChildren();
 
@@ -349,6 +386,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             article.className =
                 "dashboard-deadline-item";
+            if (task.source === "event" && task.color) {
+                article.style.borderLeft = "4px solid " + task.color;
+                article.style.backgroundColor = task.color + "22";
+            }
 
             const badge =
                 document.createElement("span");
@@ -373,7 +414,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.createElement("p");
 
             description.textContent =
-                `Hạn: ${displayDate(task.deadline)}`;
+                `${task.source === "event" ? "Lịch" : "Công việc"} · Hạn: ${displayDate(task.deadline)}`;
 
             article.append(
                 badge,
@@ -388,7 +429,7 @@ document.addEventListener("DOMContentLoaded", () => {
             deadlineBox.append(
                 emptyText(
                     `Còn ${upcomingTasks.length - 4} deadline khác. ` +
-                    `Nhấn “Xem công việc” để xem.`
+                    `Mở Lịch của tôi hoặc Công việc để xem thêm.`
                 )
             );
         }
@@ -415,7 +456,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const todayEvents = events
             .filter(item => item.date === today)
             .sort((a, b) =>
-                a.start.localeCompare(b.start)
+                Number(b.allDay) - Number(a.allDay) || a.start.localeCompare(b.start)
             );
 
         const pending = tasks
@@ -424,9 +465,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 a.deadline.localeCompare(b.deadline)
             );
 
-        const upcoming = pending.filter(item =>
-            item.deadline >= today &&
-            item.deadline <= deadlineLimit
+        const upcoming = collectUpcomingDeadlines(
+            events, pending, today, deadlineLimit
         );
 
         todayCount.textContent =
@@ -437,6 +477,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         upcomingCount.textContent =
             formatNumber(upcoming.length);
+
+        deadlineEventCount.textContent = formatNumber(
+            upcoming.filter(item => item.source === "event").length
+        );
+        deadlineTaskCount.textContent = formatNumber(
+            upcoming.filter(item => item.source === "task").length
+        );
 
         renderSchedule(todayEvents);
         renderTasks(pending, today);
@@ -475,7 +522,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 tasksResponse.csrf_token === ""
             ) {
                 throw new Error(
-                    "Dữ liệu trả về từ API không hợp lệ."
+                    "Không thể tải dữ liệu. Vui lòng thử lại."
                 );
             }
 
@@ -565,7 +612,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 checkbox.checked = false;
 
                 alert(
-                    "Không thể lưu trạng thái công việc vào MySQL: " +
+                    "Không thể lưu trạng thái công việc: " +
                     error.message
                 );
 

@@ -7,6 +7,8 @@
 
 ini_set('session.use_strict_mode', '1');
 session_start();
+require_once __DIR__ . '/config/phan-quyen.php';
+planme_require_user($pdo);
 
 // Khong luu cache noi dung ca nhan
 header('Cache-Control: private, no-store, no-cache, must-revalidate');
@@ -357,6 +359,13 @@ session_write_close();
                                    required>
                         </p>
 
+                        <p>
+                            <label class="planme-all-day-toggle" for="event-all-day">
+                                <input type="checkbox" id="event-all-day" name="ca-ngay">
+                                Sự kiện cả ngày (không cần nhập giờ)
+                            </label>
+                        </p>
+
                         <!-- ==================================
                              GIO BAT DAU (24H)
                              ================================== -->
@@ -485,6 +494,22 @@ session_write_close();
 
                             </select>
 
+                        </p>
+
+                        <p>
+                            <label for="event-color">Màu sắc sự kiện</label>
+                            <select id="event-color" name="mau-sac">
+                                <option value="">Mặc định theo loại sự kiện</option>
+                                <option value="#65B9A8">Xanh mint</option>
+                                <option value="#7DA7E8">Xanh dương</option>
+                                <option value="#B49ADD">Tím</option>
+                                <option value="#E99EB4">Hồng</option>
+                                <option value="#ECAF77">Cam</option>
+                                <option value="#E4C36D">Vàng</option>
+                                <option value="#DD8585">Đỏ</option>
+                                <option value="#A8B5BD">Xám</option>
+                            </select>
+                            <span id="event-color-preview" class="planme-color-preview" aria-hidden="true"></span>
                         </p>
 
                         <!-- MO TA SU KIEN -->

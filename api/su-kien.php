@@ -56,6 +56,10 @@ if ($userId === false || $userId === null) {
 
 // Kết nối MySQL
 require_once dirname(__DIR__) . '/config/db.php';
+require_once dirname(__DIR__) . '/config/phan-quyen.php';
+$authorizedUser = planme_current_user($pdo);
+if (!$authorizedUser) { respond(401, ['ok' => false, 'message' => 'Phiên đăng nhập không hợp lệ hoặc tài khoản đã bị khóa.']); }
+if ($authorizedUser['vai_tro'] !== 'user') { respond(403, ['ok' => false, 'message' => 'Không có quyền sử dụng API cá nhân.']); }
 
 // Token bảo vệ thao tác tạo, sửa, xóa
 if (empty($_SESSION['planme_events_csrf'])) {
@@ -80,6 +84,8 @@ try {
                 DATE_FORMAT(ngay, '%Y-%m-%d') AS date,
                 TIME_FORMAT(gio_bat_dau, '%H:%i') AS start,
                 TIME_FORMAT(gio_ket_thuc, '%H:%i') AS end,
+                ca_ngay AS allDay,
+                mau_sac AS color,
                 loai AS category,
                 mo_ta AS description
 
@@ -87,7 +93,7 @@ try {
 
             WHERE nguoi_dung_id = :uid
 
-            ORDER BY ngay, gio_bat_dau, id
+            ORDER BY ngay, ca_ngay DESC, gio_bat_dau, id
         ";
 
         $stmt = $pdo->prepare($sql);
@@ -100,6 +106,7 @@ try {
 
         foreach ($events as &$event) {
             $event['id'] = (string) $event['id'];
+            $event['allDay'] = (bool) $event['allDay'];
             $event['description'] =
                 $event['description'] ?? '';
         }
@@ -249,12 +256,21 @@ try {
     $end = $payload['end'] ?? null;
     $category = $payload['category'] ?? null;
     $description = $payload['description'] ?? '';
+    $allDay = $payload['allDay'] ?? false;
+    $color = $payload['color'] ?? null;
+    if ($color === '') $color = null;
+
+    if (!is_bool($allDay) || ($color !== null &&
+        (!is_string($color) || !preg_match('/^#[0-9a-fA-F]{6}$/D', $color)))) {
+        respond(422, ['ok' => false, 'message' => 'Kiểm tra lại lựa chọn cả ngày và màu sắc.']);
+    }
+    if ($color !== null) $color = strtoupper($color);
+    if ($allDay) { $start = null; $end = null; }
 
     if (
         !is_string($name) ||
         !is_string($date) ||
-        !is_string($start) ||
-        !is_string($end) ||
+        (!$allDay && (!is_string($start) || !is_string($end))) ||
         !is_string($category) ||
         !is_string($description)
     ) {
@@ -290,9 +306,8 @@ try {
         $name === '' ||
         $nameLength > 100 ||
         !$dateValid ||
-        !preg_match($timePattern, $start) ||
-        !preg_match($timePattern, $end) ||
-        $end <= $start ||
+        (!$allDay && (!preg_match($timePattern, $start) ||
+            !preg_match($timePattern, $end) || $end <= $start)) ||
         !in_array(
             $category,
             ['study', 'work', 'personal', 'deadline'],
@@ -312,6 +327,8 @@ try {
         ':date' => $date,
         ':start' => $start,
         ':end' => $end,
+        ':all_day' => (int) $allDay,
+        ':color' => $color,
         ':category' => $category,
         ':description' => $description,
         ':uid' => $userId
@@ -331,6 +348,8 @@ try {
                     ngay,
                     gio_bat_dau,
                     gio_ket_thuc,
+                    ca_ngay,
+                    mau_sac,
                     loai,
                     mo_ta
                 )
@@ -342,6 +361,8 @@ try {
                     :date,
                     :start,
                     :end,
+                    :all_day,
+                    :color,
                     :category,
                     :description
                 )
@@ -367,6 +388,8 @@ try {
                 ngay = :date,
                 gio_bat_dau = :start,
                 gio_ket_thuc = :end,
+                ca_ngay = :all_day,
+                mau_sac = :color,
                 loai = :category,
                 mo_ta = :description
 
@@ -398,6 +421,8 @@ try {
             'date' => $date,
             'start' => $start,
             'end' => $end,
+            'allDay' => $allDay,
+            'color' => $color,
             'category' => $category,
             'description' => $description
         ]

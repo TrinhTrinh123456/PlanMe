@@ -1366,6 +1366,34 @@ body > header nav .nav-register:hover {
     font-size: 12px;
 }
 
+/* PH10: Phan biet nguon deadline tren Tong quan */
+.dashboard-deadline-breakdown {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.dashboard-deadline-breakdown > div {
+    display: grid;
+    gap: 3px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #F4FAF8;
+}
+
+.dashboard-deadline-breakdown span {
+    color: var(--text-secondary);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-deadline-breakdown b {
+    font-size: 19px;
+    line-height: 1.3;
+}
+
 /* HAI COT */
 .dashboard-columns {
     display: grid;
@@ -4316,4 +4344,46 @@ body > header nav .nav-register:hover {
 
 .calendar-page .planme-month-table thead th {
     width: calc(100% / 7);
+}
+
+
+/* PH08 / PH06: Sự kiện cả ngày và màu sắc tùy chọn. */
+.calendar-page .planme-time-field[hidden] { display: none !important; }
+.calendar-page .planme-all-day-toggle {
+    display: flex; align-items: center; gap: 10px; cursor: pointer;
+}
+.calendar-page #event-all-day {
+    width: 18px; height: 18px; flex: 0 0 18px; margin: 0;
+    accent-color: #358E7C;
+}
+.calendar-page .planme-color-preview {
+    display: inline-block; width: 24px; height: 24px;
+    margin-top: 8px; border: 1px solid #BBD8D0; border-radius: 50%;
+}
+.calendar-page .planme-all-day-row {
+    display: grid;
+    grid-template-columns: var(--planme-time-width, 80px) repeat(var(--calendar-days), minmax(0, 1fr));
+    border-bottom: 1px solid #D4E9E3;
+    background: #F4FAF8;
+}
+.calendar-page .planme-all-day-label {
+    padding: 10px 4px; text-align: center; font-size: 12px;
+    font-weight: 600; color: #294D49; border-right: 1px solid #D4E9E3;
+}
+.calendar-page .planme-all-day-cell {
+    min-width: 0; min-height: 40px; padding: 4px;
+    border-right: 1px solid #D4E9E3;
+}
+.calendar-page .planme-all-day-cell:last-child { border-right: 0; }
+.calendar-page .planme-all-day-cell .calendar-event {
+    display: block; width: 100%; margin: 3px 0; padding: 6px 8px;
+    border: 0; border-left: 4px solid; border-radius: 6px;
+    text-align: left; font-size: 12px; overflow-wrap: anywhere;
+}
+.calendar-page .planme-all-day-cell .calendar-event.event-study { border-left-color: #65B9A8; }
+.calendar-page .planme-all-day-cell .calendar-event.event-work { border-left-color: #78A8D8; }
+.calendar-page .planme-all-day-cell .calendar-event.event-personal { border-left-color: #B49AD6; }
+.calendar-page .planme-all-day-cell .calendar-event.event-deadline { border-left-color: #D96C72; }
+.dashboard-schedule-item > .schedule-deadline {
+    background: #FBE2E4; border-left: 4px solid #D96C72;
 }

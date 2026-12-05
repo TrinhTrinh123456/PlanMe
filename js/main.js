@@ -41,6 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const startInput = $("event-start");
     const endInput = $("event-end");
 
+    const allDayInput = $("event-all-day");
+    const colorInput = $("event-color");
+    const colorPreview = $("event-color-preview");
     const categoryInput = $("event-category");
     const descInput = $("event-description");
 
@@ -75,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
         formTitle, formMessage,
         nameInput, dateInput,
         startInput, endInput,
-        categoryInput, descInput,
+        allDayInput, colorInput, colorPreview, categoryInput, descInput,
         saveBtn, cancelBtn, deleteBtn,
         sh, sm, eh, em
     ];
@@ -188,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 item => item.date === formatDate(date)
             )
             .sort(
-                (a, b) => a.start.localeCompare(b.start)
+                (a, b) => Number(b.allDay) - Number(a.allDay) || a.start.localeCompare(b.start)
             );
     }
 
@@ -203,6 +206,31 @@ document.addEventListener("DOMContentLoaded", () => {
         return allowed.includes(value)
             ? value
             : "personal";
+    }
+
+    function validColor(value) {
+        return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value.toUpperCase() : "";
+    }
+
+    function normalizeEvent(item) {
+        const allDay = item.allDay === true || item.allDay === 1 || item.allDay === "1";
+        return {
+            id: String(item.id), name: String(item.name || ""),
+            date: String(item.date || ""), allDay,
+            start: allDay ? "" : String(item.start || "").slice(0, 5),
+            end: allDay ? "" : String(item.end || "").slice(0, 5),
+            category: getCategory(item.category), color: validColor(item.color),
+            description: String(item.description || "")
+        };
+    }
+
+    function eventTimeLabel(item) {
+        return item.allDay ? "Cả ngày" : `${item.start} – ${item.end}`;
+    }
+
+    function eventColorStyle(item) {
+        const color = validColor(item.color);
+        return color ? `background-color:${color}33;color:#243D39;border-left-color:${color};` : "";
     }
 
     function minutes(time) {
@@ -309,7 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setBusy(false);
 
         setStatus(
-            "Đang tải lịch từ MySQL..."
+            "Đang tải lịch..."
         );
 
         try {
@@ -320,39 +348,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 typeof result.csrf_token !== "string"
             ) {
                 throw new Error(
-                    "Cấu trúc dữ liệu API không hợp lệ."
+                    "Không thể tải lịch. Vui lòng thử lại."
                 );
             }
 
             csrf = result.csrf_token;
 
-            events = result.events.map(item => ({
-                id: String(item.id),
-
-                name: String(
-                    item.name || ""
-                ),
-
-                date: String(
-                    item.date || ""
-                ),
-
-                start: String(
-                    item.start || ""
-                ).slice(0, 5),
-
-                end: String(
-                    item.end || ""
-                ).slice(0, 5),
-
-                category: getCategory(
-                    item.category
-                ),
-
-                description: String(
-                    item.description || ""
-                )
-            }));
+            events = result.events.map(normalizeEvent);
 
             ready = true;
             setBusy(false);
@@ -468,6 +470,28 @@ document.addEventListener("DOMContentLoaded", () => {
     // 8. SỰ KIỆN TRÙNG GIỜ
     // ==========================================
 
+    function syncAllDay() {
+        const allDay = allDayInput.checked;
+        for (const input of [sh, sm, eh, em]) {
+            input.required = !allDay;
+            input.disabled = allDay;
+        }
+        form.querySelectorAll(".planme-time-field").forEach(field => {
+            field.hidden = allDay;
+        });
+    }
+
+    function syncColorPreview() {
+        const defaults = {"hoc-tap":"#65B9A8", "cong-viec":"#78A8D8", "ca-nhan":"#B49AD6", deadline:"#D96C72"};
+        colorPreview.style.backgroundColor = validColor(colorInput.value) || defaults[categoryInput.value] || "#65B9A8";
+    }
+
+    allDayInput.addEventListener("change", syncAllDay);
+    colorInput.addEventListener("change", syncColorPreview);
+    categoryInput.addEventListener("change", syncColorPreview);
+    syncAllDay();
+    syncColorPreview();
+
     function getTimedLayouts(dayEvents) {
         const layouts = new Map();
 
@@ -573,6 +597,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     height:${height}px;
                     left:calc(${left}% + 3px);
                     width:calc(${width}% - 6px);
+                    ${eventColorStyle(item)}
                 "
                 title="${escapeHTML(item.name)}">
 
@@ -596,14 +621,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 class="calendar-event
                        event-${getCategory(item.category)}"
                 data-event-id="${escapeHTML(item.id)}"
+                style="${eventColorStyle(item)}"
                 title="Nhấn để chỉnh sửa sự kiện">
 
                 ${escapeHTML(item.name)}
 
-                <small>
-                    ${escapeHTML(item.start)} -
-                    ${escapeHTML(item.end)}
-                </small>
+                <small>${escapeHTML(eventTimeLabel(item))}</small>
 
             </button>
         `;
@@ -618,6 +641,12 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="planme-time-day-header">
                 ${weekdays[day.getDay()]}
                 ${day.getDate()}/${day.getMonth() + 1}
+            </div>
+        `).join("");
+
+        const allDayCells = dates.map(day => `
+            <div class="planme-all-day-cell">
+                ${getEventsByDate(day).filter(item => item.allDay).map(renderShort).join("")}
             </div>
         `).join("");
 
@@ -653,7 +682,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             ).join("");
 
-            const dayEvents = getEventsByDate(day);
+            const dayEvents = getEventsByDate(day).filter(item => !item.allDay);
 
             const layouts = getTimedLayouts(
                 dayEvents
@@ -687,6 +716,11 @@ document.addEventListener("DOMContentLoaded", () => {
                         </div>
 
                         ${headers}
+                    </div>
+
+                    <div class="planme-all-day-row">
+                        <div class="planme-all-day-label">Cả ngày</div>
+                        ${allDayCells}
                     </div>
 
                     <div class="planme-time-body">
@@ -1066,6 +1100,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setTime("start", "");
         setTime("end", "");
+        syncAllDay();
+        syncColorPreview();
 
         showMessage("");
     }
@@ -1125,6 +1161,16 @@ document.addEventListener("DOMContentLoaded", () => {
         categoryInput.value =
             categoryMap[item.category] ||
             "ca-nhan";
+
+        allDayInput.checked = item.allDay;
+        const color = validColor(item.color);
+        // Giữ được màu hợp lệ đã lưu, kể cả ngoài bảng màu mặc định.
+        if (color && !Array.from(colorInput.options).some(option => option.value === color)) {
+            colorInput.add(new Option("Màu đã lưu (" + color + ")", color));
+        }
+        colorInput.value = color;
+        syncAllDay();
+        syncColorPreview();
 
         saveBtn.textContent =
             "Cập nhật sự kiện";
@@ -1188,7 +1234,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!ready || busy) {
             showMessage(
-                "Chưa kết nối MySQL. Vui lòng kiểm tra lại."
+                "Chưa tải được lịch. Vui lòng thử lại."
             );
 
             return;
@@ -1199,8 +1245,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const name = nameInput.value.trim();
         const date = dateInput.value;
-        const start = startInput.value;
-        const end = endInput.value;
+        const allDay = allDayInput.checked;
+        const start = allDay ? null : startInput.value;
+        const end = allDay ? null : endInput.value;
+        const color = validColor(colorInput.value) || null;
 
         if (name.length < 3) {
             showMessage(
@@ -1210,7 +1258,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        if (!date || !start || !end) {
+        if (!date || (!allDay && (!start || !end))) {
             showMessage(
                 "Vui lòng nhập đầy đủ ngày và giờ."
             );
@@ -1218,7 +1266,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        if (end <= start) {
+        if (!allDay && end <= start) {
             showMessage(
                 "Giờ kết thúc phải sau giờ bắt đầu."
             );
@@ -1242,6 +1290,8 @@ document.addEventListener("DOMContentLoaded", () => {
             date,
             start,
             end,
+            allDay,
+            color,
             category,
             description: descInput.value.trim()
         };
@@ -1265,7 +1315,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setBusy(true);
 
         showMessage(
-            "Đang lưu sự kiện vào MySQL..."
+            "Đang lưu sự kiện..."
         );
 
         try {
@@ -1287,14 +1337,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 !result.event.id
             ) {
                 throw new Error(
-                    "Máy chủ chưa trả về mã sự kiện."
+                    "Không thể xác nhận sự kiện đã lưu. Vui lòng tải lại trang."
                 );
             }
 
-            const saved = {
-                ...data,
-                id: String(result.event.id)
-            };
+            const saved = normalizeEvent(result.event);
 
             if (isEdit) {
                 events = events.map(
@@ -1318,8 +1365,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             showMessage(
                 isEdit
-                    ? "Đã cập nhật sự kiện trong MySQL!"
-                    : "Đã thêm sự kiện vào MySQL!"
+                    ? "Cập nhật sự kiện thành công!"
+                    : "Thêm sự kiện thành công!"
             );
 
         } catch (error) {
@@ -1344,7 +1391,7 @@ document.addEventListener("DOMContentLoaded", () => {
     deleteBtn.addEventListener("click", async () => {
         if (!ready || busy) {
             showMessage(
-                "Chưa kết nối MySQL."
+                "Chưa tải được lịch. Vui lòng thử lại."
             );
 
             return;
@@ -1373,7 +1420,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setBusy(true);
 
         showMessage(
-            "Đang xóa sự kiện trong MySQL..."
+            "Đang xóa sự kiện..."
         );
 
         try {
@@ -1395,7 +1442,7 @@ document.addEventListener("DOMContentLoaded", () => {
             refreshSearch();
 
             showMessage(
-                "Đã xóa sự kiện khỏi MySQL!"
+                "Xóa sự kiện thành công!"
             );
 
         } catch (error) {
@@ -1419,6 +1466,8 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     form.addEventListener("reset", () => {
+        // Sự kiện reset chạy trước khi trình duyệt đặt lại giá trị form.
+        queueMicrotask(() => { syncAllDay(); syncColorPreview(); });
         editingId.value = "";
 
         saveBtn.textContent =
@@ -1589,7 +1638,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     <span
                         class="planme-search-dot
-                               event-${getCategory(item.category)}">
+                               event-${getCategory(item.category)}"
+                        style="${validColor(item.color) ? `background-color:${validColor(item.color)};` : ""}">
                     </span>
 
                     <span class="planme-search-item-info">
@@ -1600,8 +1650,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         <small>
                             ${dateText} ·
-                            ${escapeHTML(item.start)} -
-                            ${escapeHTML(item.end)} ·
+                            ${escapeHTML(eventTimeLabel(item))} ·
                             ${categoryNames[item.category] || "Cá nhân"}
                         </small>
 
